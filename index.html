@@ -12,7 +12,7 @@
 /* VOICE everyday, sober: a trusted neighbourhood pharmacy, clear for older readers
    IDEA the pharmacy's door sign: the G mark, today's hours, open or closed
    PICTURE the "Hoje na farmácia" card with live status, set on the green band with the G mark cropped behind
-   COLOUR white ground, pharmacy green #016545 dominant, lime cross #6BB731 for actions, sun #F2B632 only for the test notice
+   COLOUR white ground, deep green #016545 dominant, lime cross #6BB731 for actions, sun #F2B632 only for the test notice
    TYPE Manrope 700 display + Inter text
    LAYOUT laptop: title and actions left, today card right; phone: title, card, buttons */
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0c1713);--ink:light-dark(#14201b,#e8f0ec);--mute:light-dark(#4d5d56,#a9bcb3);--g:#016545;--gd:light-dark(#016545,#4fbf86);--l:#6BB731;--sun:#F2B632;--soft:light-dark(#eef6ef,#13241d);--line:light-dark(#d5e4da,#24392f);--card:light-dark(#ffffff,#112019)}
@@ -34,10 +34,20 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 20px Manrope,sans-serif;letter-spacing:-.02em}
 .brand svg{width:40px;height:40px;flex:none}
-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-nav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:16px}
+nav{display:flex;gap:4px;flex-wrap:nowrap;flex-shrink:0;margin-left:auto}
+nav a{padding:10px 9px;border-radius:10px;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:500;font-size:15.5px}
 nav a:hover{background:var(--soft)}
 nav a[aria-current]{background:var(--g);color:#fff}
+.langs{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.lang-btn:hover,.lang-btn[aria-expanded=true]{background:var(--soft)}
+.lang-btn svg{transition:transform .15s}.lang-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px -12px rgba(1,101,69,.35);padding:6px;display:flex;flex-direction:column}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:42px}
+.lang-menu button b{width:26px;color:var(--gd)}
+.lang-menu button:hover{background:var(--soft)}
+.lang-menu button[aria-current=true]{background:var(--g);color:#fff}.lang-menu button[aria-current=true] b{color:#fff}
 .menu{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.pri{background:var(--l);color:#0b2a14}
@@ -91,6 +101,8 @@ nav a[aria-current]{background:var(--g);color:#fff}
 .hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hours tr.today td{font-weight:700;color:var(--gd)}
 .panel{background:var(--soft);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.loja{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.legal h2{font-size:20px;margin-top:28px}.legal{max-width:72ch}
 form{display:grid;gap:16px;max-width:640px}
 label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
 input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}
@@ -100,6 +112,7 @@ textarea{min-height:110px;resize:vertical}
 .seg label{margin:0;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;min-height:48px;cursor:pointer;font-weight:500;background:var(--card)}
 .seg input{width:20px;min-height:0;height:20px;accent-color:var(--g)}
 .seg label:has(input:checked){border-color:var(--g);background:var(--soft)}
+.opt{font-weight:400;color:var(--mute)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
 .chk input{width:20px;height:20px;min-height:0;margin-top:3px;flex:none;accent-color:var(--g)}
 .err{color:#c0392b;font-size:14px;min-height:1em}
@@ -124,28 +137,40 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 footer b{color:#fff;display:block;margin-bottom:6px;font-family:Manrope,sans-serif}
 footer a{color:#bfe5a3}
 .page{display:none}.page.on{display:block}
+.aviso{background:#016545;color:#fff;text-align:center;padding:10px 16px;font-weight:600}
+.aviso p{margin:0 auto}
 .note{font-size:14px;color:var(--mute)}
-@media(max-width:860px){nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}nav a{font-size:17px;padding:12px}.menu{display:inline-flex;align-items:center}.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.tile{border-right:0;border-bottom:1px solid var(--line)}.tile:last-child{border-bottom:0}.mark{height:90%;top:30%}}
-@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 100%}.brand span{font-size:18px}}
+header.compact nav{display:none;width:100%;flex-direction:column;order:3}header.compact nav.open{display:flex}header.compact nav a{font-size:17px;padding:12px}header.compact .menu{display:inline-flex;align-items:center;margin-left:0;order:2}header.compact .langs{margin-left:auto}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.tile{border-right:0;border-bottom:1px solid var(--line)}.tile:last-child{border-bottom:0}.mark{height:90%;top:30%}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 100%}.brand{gap:8px}.brand span{font-size:16px}.brand svg{width:30px;height:30px}.bar{gap:8px}.lang-btn{padding:0 9px}.menu{padding:0 10px}}
 </style>
 </head>
 <body>
-<div class="test">Protótipo com dados fictícios. A morada, os contactos e os pedidos feitos aqui não são reais.</div>
+<div class="test" data-i="test">Protótipo com dados fictícios. A morada, os contactos e os pedidos feitos aqui não são reais.</div>
+<div class="aviso" id="aviso" hidden></div>
 <header>
   <div class="bar">
     <a class="brand" href="#inicio" aria-label="Farmácia Tiago Protótipo, início">
       <svg viewBox="100 78 610 630" aria-hidden="true"><use href="#logo"/></svg>
       <span>Farmácia Tiago Protótipo</span>
     </a>
-    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <nav id="nav" aria-label="Principal">
-      <a href="#inicio">Início</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#marcacoes">Marcações e reservas</a>
-      <a href="#saude">Saúde e prevenção</a>
-      <a href="#farmacia">A farmácia</a>
-      <a href="#contactos">Contactos</a>
+      <a href="#inicio" data-i="nav_inicio">Início</a>
+      <a href="#servicos" data-i="nav_servicos">Serviços</a>
+      <a href="#marcacoes" data-i="nav_marcacoes">Marcações e reservas</a>
+      <a href="#saude" data-i="nav_saude">Saúde e prevenção</a>
+      <a href="#farmacia" data-i="nav_farmacia">A farmácia</a>
+      <a href="#contactos" data-i="nav_contactos">Contactos</a>
     </nav>
+    <div class="langs">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Idioma / Language / Idioma"><span id="langCur">PT</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="lang-menu" id="langMenu" hidden>
+        <button type="button" data-lang="pt" lang="pt"><b>PT</b> Português</button>
+        <button type="button" data-lang="en" lang="en"><b>EN</b> English</button>
+        <button type="button" data-lang="es" lang="es"><b>ES</b> Español</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -166,31 +191,42 @@ footer a{color:#bfe5a3}
   <div class="hero band">
     <div class="wrap">
       <div>
-        <div class="kicker">Centro do Porto</div>
-        <h1>Mais do que medicamentos, cuidamos de si</h1>
-        <p>Aconselhamento próximo, serviços de saúde e os seus medicamentos prontos a levantar. Estamos na Rua do Exemplo, ao lado do mercado.</p>
+        <div class="kicker" data-c="inicio_local">Centro do Porto</div>
+        <h1 data-c="inicio_titulo">Mais do que medicamentos, cuidamos de si</h1>
+        <p data-c="inicio_subtitulo">Aconselhamento próximo, serviços de saúde e os seus medicamentos prontos a levantar. Estamos na Rua do Exemplo, ao lado do mercado.</p>
         <div class="acts">
-          <a class="btn pri" href="#marcacoes" data-tipo="servico">Marcar um serviço</a>
-          <a class="btn sec" href="#marcacoes" data-tipo="reserva">Reservar medicamento</a>
+          <a class="btn pri" href="#marcacoes" data-tipo="servico" data-i="btn_servico">Marcar um serviço</a>
+          <a class="btn sec" href="#marcacoes" data-tipo="reserva" data-i="btn_reserva">Reservar medicamento</a>
         </div>
       </div>
       <aside class="today" aria-label="Hoje na farmácia">
-        <h2>Hoje na farmácia</h2>
+        <h2 data-i="hoje">Hoje na farmácia</h2>
         <div class="status" id="status"><span class="dot"></span><span>A verificar horário…</span></div>
         <dl>
-          <dt>Horário</dt><dd id="todayHours"></dd>
-          <dt>Morada</dt><dd>Rua do Exemplo, 100<br>4000-000 Porto</dd>
-          <dt>Telefone</dt><dd><a href="tel:+351220000000">220 000 000</a></dd>
+          <dt data-i="dt_horario">Horário</dt><dd id="todayHours"></dd>
+          <dt data-i="dt_morada">Morada</dt><dd><span data-c="morada">Rua do Exemplo, 100</span><br><span data-c="codigo_postal">4000-000 Porto</span></dd>
+          <dt data-i="dt_tel">Telefone</dt><dd><a data-tel href="tel:+351220000000">220 000 000</a></dd>
         </dl>
-        <a class="btn sec" style="color:var(--gd)" href="https://www.farmaciasdeservico.net/localidade/porto/porto">Farmácias de serviço no Porto</a>
+        <a class="btn sec" style="color:var(--gd)" href="https://www.farmaciasdeservico.net/localidade/porto/porto" data-i="servico_gaia">Farmácias de serviço no Porto</a>
       </aside>
     </div>
   </div>
   <div class="band">
     <div class="wrap">
-      <h2>Serviços mais procurados</h2>
-      <p><a href="#servicos">Ver todos os 8 serviços</a></p>
+      <h2 data-i="mais_procurados">Serviços mais procurados</h2>
+      <p data-i="ver_todos"><a href="#servicos">Ver todos os 8 serviços</a></p>
       <div class="grid" id="topServ"></div>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel loja">
+        <div>
+          <h2 style="margin:0 0 6px" data-i="loja_h">Compre online</h2>
+          <p style="margin:0" data-i="loja_p">Registe-se para compras online e outras vantagens, através da rede Farmácias Portuguesas.</p>
+        </div>
+        <a class="btn pri" href="https://www.farmaciasportuguesas.pt/catalogo.html" target="_blank" rel="noopener" data-i="loja_btn">Registe-se</a>
+      </div>
     </div>
   </div>
 </section>
@@ -199,8 +235,8 @@ footer a{color:#bfe5a3}
 <section class="page" id="p-servicos">
   <div class="band">
     <div class="wrap">
-      <h1>Serviços</h1>
-      <p>Faça aqui medições rápidas, vacinas e consultas, sem sair do bairro. Para alguns serviços é preciso marcação ou jejum; indicamos sempre como se preparar.</p>
+      <h1 data-i="servicos_h">Serviços</h1>
+      <p data-c="servicos_intro">Faça aqui medições rápidas, vacinas e consultas, sem sair do bairro. Para alguns serviços é preciso marcação ou jejum; indicamos sempre como se preparar.</p>
       <div class="grid" id="allServ" style="margin-top:28px"></div>
     </div>
   </div>
@@ -211,51 +247,64 @@ footer a{color:#bfe5a3}
   <div class="band">
     <div class="wrap two">
       <div>
-        <h1>Marcações e reservas</h1>
-        <p>Diga-nos o que precisa e nós confirmamos por telefone ou email. As reservas de medicamentos ficam prontas a levantar na farmácia; se precisar de receita, traga-a consigo ou indique o código da receita eletrónica.</p>
+        <h1 data-i="marcacoes_h">Marcações e reservas</h1>
+        <p data-c="marcacoes_intro">Diga-nos o que precisa e nós confirmamos por telefone ou email. As reservas de medicamentos ficam prontas a levantar na farmácia; se precisar de receita, traga-a consigo ou indique o código da receita eletrónica.</p>
         <div id="formBox">
         <form id="f" novalidate>
           <div>
-            <label>O que pretende?</label>
+            <label data-i="f_pretende">O que pretende?</label>
             <div class="seg">
-              <label><input type="radio" name="tipo" id="t-servico" value="servico" checked> Marcar um serviço</label>
-              <label><input type="radio" name="tipo" id="t-reserva" value="reserva"> Reservar medicamento</label>
+              <label><input type="radio" name="tipo" id="t-servico" value="servico" checked> <span data-i="f_t_servico">Marcar um serviço</span></label>
+              <label><input type="radio" name="tipo" id="t-reserva" value="reserva"> <span data-i="f_t_reserva">Reservar medicamento</span></label>
             </div>
           </div>
           <div id="boxServ">
-            <label for="servico">Serviço</label>
+            <label for="servico" data-i="f_servico">Serviço</label>
             <select id="servico"></select>
           </div>
           <div id="boxRes" hidden>
-            <label for="produtos">Medicamentos ou produtos</label>
-            <textarea id="produtos" placeholder="Ex.: Ben-u-ron 1 g, 1 caixa"></textarea>
-            <label class="chk" style="margin-top:10px"><input type="checkbox" id="receita"> Tenho receita médica (traga-a ou indique o código nas observações)</label>
+            <label for="produtos" data-i="f_produtos">Medicamentos ou produtos</label>
+            <textarea id="produtos" data-i-ph="ph_produtos" placeholder="Ex.: Ben-u-ron 1 g, 1 caixa"></textarea>
+            <label class="chk" style="margin-top:10px"><input type="checkbox" id="receita"> <span data-i="f_receita">Tenho receita médica</span></label>
+            <div id="boxReceita" hidden>
+              <p class="note" style="margin:6px 0 0" data-i="f_receita_nota">Encontra estes códigos na mensagem ou no papel da receita eletrónica.</p>
+              <label for="rNum" data-i="f_rnum">Número da receita <span class="opt">(19 dígitos)</span></label>
+              <input id="rNum" inputmode="numeric" autocomplete="off" maxlength="25" placeholder="0000000000000000000">
+              <div class="row2">
+                <div><label for="rAcesso" data-i="f_racesso">Código de acesso <span class="opt">(6 dígitos)</span></label><input id="rAcesso" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+                <div><label for="rOpcao" data-i="f_ropcao">Código de opção <span class="opt">(opcional)</span></label><input id="rOpcao" inputmode="numeric" autocomplete="off" maxlength="6"></div>
+              </div>
+            </div>
           </div>
           <div class="row2">
-            <div><label for="data">Dia preferido</label><input type="date" id="data"></div>
-            <div><label for="periodo">Período</label><select id="periodo"><option>Manhã</option><option>Tarde</option><option>Qualquer hora</option></select></div>
+            <div><label for="data" data-i="f_data">Dia preferido</label><input type="date" id="data"></div>
+            <div><label for="periodo" data-i="f_periodo">Período</label><select id="periodo"><option value="Manhã" data-i="p_manha">Manhã</option><option value="Tarde" data-i="p_tarde">Tarde</option><option value="Qualquer hora" data-i="p_qualquer">Qualquer hora</option></select></div>
           </div>
           <div class="row2">
-            <div><label for="nome">Nome</label><input id="nome" autocomplete="name"></div>
-            <div><label for="tel">Telemóvel</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9xx xxx xxx"></div>
+            <div><label for="nome" data-i="f_nome">Nome próprio</label><input id="nome" autocomplete="given-name" required></div>
+            <div><label for="apelido" data-i="f_apelido">Apelido</label><input id="apelido" autocomplete="family-name" required></div>
           </div>
-          <div><label for="obs">Observações</label><textarea id="obs"></textarea></div>
-          <label class="chk"><input type="checkbox" id="rgpd"> Aceito que a Farmácia Tiago Protótipo use estes dados apenas para responder a este pedido.</label>
+          <div class="row2">
+            <div><label for="tel" data-i="f_tel">Telemóvel</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9xx xxx xxx" data-i-ph="ph_tel" required></div>
+            <div><label for="email" data-i="f_email">Email <span class="opt">(opcional)</span></label><input id="email" type="email" autocomplete="email"></div>
+          </div>
+          <div><label for="obs" data-i="f_obs">Observações</label><textarea id="obs"></textarea></div>
+          <label class="chk"><input type="checkbox" id="rgpd"> <span data-i="f_rgpd">Aceito que a Farmácia Tiago Protótipo use estes dados apenas para responder a este pedido, nos termos da <a href="#privacidade" target="_blank">política de privacidade</a>.</span></label>
           <div class="err" id="err" role="alert"></div>
-          <button class="btn pri" type="submit">Enviar pedido</button>
+          <button class="btn pri" type="submit" data-i="f_enviar">Enviar pedido</button>
         </form>
         </div>
       </div>
       <div class="panel">
-        <h3>Como funciona</h3>
-        <ol style="padding-left:1.2em;margin:0 0 1em">
+        <h3 data-i="como_h">Como funciona</h3>
+        <ol style="padding-left:1.2em;margin:0 0 1em" data-i="como_ol">
           <li>Envia o pedido com o dia que prefere.</li>
           <li>Ligamos ou enviamos mensagem a confirmar a hora, normalmente no mesmo dia útil.</li>
           <li>Vem à farmácia à hora marcada, ou levanta a sua reserva.</li>
         </ol>
-        <h3>Prefere ligar?</h3>
-        <p><a href="tel:+351220000000">220 000 000</a> (chamada para a rede fixa nacional)</p>
-        <h3>Horário</h3>
+        <h3 data-i="ligar_h">Prefere ligar?</h3>
+        <p data-i="ligar_p"><a data-tel href="tel:+351220000000">220 000 000</a> (chamada para a rede fixa nacional)</p>
+        <h3 data-i="horario_h">Horário</h3>
         <table class="hours" id="hoursSmall"></table>
       </div>
     </div>
@@ -266,8 +315,8 @@ footer a{color:#bfe5a3}
 <section class="page" id="p-saude">
   <div class="band">
     <div class="wrap" style="max-width:860px">
-      <h1>Saúde e prevenção</h1>
-      <p>Conselhos práticos da nossa equipa para prevenir e controlar as doenças mais comuns. Esta informação não substitui o aconselhamento do seu médico ou farmacêutico.</p>
+      <h1 data-i="saude_h">Saúde e prevenção</h1>
+      <p data-c="saude_intro">Conselhos práticos da nossa equipa para prevenir e controlar as doenças mais comuns. Esta informação não substitui o aconselhamento do seu médico ou farmacêutico.</p>
       <div id="arts" style="margin-top:24px"></div>
     </div>
   </div>
@@ -278,14 +327,15 @@ footer a{color:#bfe5a3}
   <div class="band">
     <div class="wrap two">
       <div>
-        <h1>A farmácia</h1>
-        <p>A Farmácia Tiago Protótipo é uma farmácia de bairro fictícia, criada para mostrar como pode ser o site de uma farmácia moderna: próxima, clara e fácil de usar no telemóvel.</p>
+        <h1 data-i="farmacia_h">A farmácia</h1>
+        <div data-cp="farmacia_texto"><p>A Farmácia Tiago Protótipo é uma farmácia de bairro fictícia, criada para mostrar como pode ser o site de uma farmácia moderna: próxima, clara e fácil de usar no telemóvel.</p>
         <p>Aqui entra a história da farmácia, a equipa, a rede a que pertence e as parcerias com vantagens para os utentes.</p>
-        <p><b>Direção técnica:</b> a indicar</p>
+        </div>
+        <p><b data-i="dir_tecnica">Direção técnica:</b> <span data-c="direcao_tecnica">a indicar</span></p>
       </div>
       <div class="panel" style="display:grid;place-items:center;gap:16px;text-align:center">
         <svg viewBox="100 78 610 630" style="width:min(220px,60%)" role="img" aria-label="Logótipo da Farmácia Tiago Protótipo"><use href="#logo"/></svg>
-        <p class="note" style="margin:0">Logótipo provisório do protótipo.</p>
+        <p class="note" style="margin:0" data-i="fb_p">Siga-nos no <a href="https://www.facebook.com/">Facebook</a>, onde partilhamos conselhos de saúde e novidades.</p>
       </div>
     </div>
   </div>
@@ -296,18 +346,18 @@ footer a{color:#bfe5a3}
   <div class="band">
     <div class="wrap two">
       <div>
-        <h1>Contactos e horário</h1>
-        <p>Estamos na Rua do Exemplo, 100, ao lado do mercado. Ligue-nos, escreva-nos ou passe por cá.</p>
-        <p><b>Morada:</b> Rua do Exemplo, 100, 4000-000 Porto<br>
-        <b>Telefone:</b> <a href="tel:+351220000000">220 000 000</a><br>
-        <b>Email:</b> <a href="mailto:geral@exemplo.pt">geral@exemplo.pt</a></p>
+        <h1 data-i="contactos_h">Contactos e horário</h1>
+        <p data-i="contactos_p">Estamos na Rua do Exemplo, 100, ao lado do mercado. Ligue-nos, escreva-nos ou passe por cá.</p>
+        <p data-i="contactos_dados"><b>Morada:</b> <span data-c="morada">Rua do Exemplo, 100</span>, <span data-c="codigo_postal">4000-000 Porto</span><br>
+        <b>Telefone:</b> <a data-tel href="tel:+351220000000">220 000 000</a><br>
+        <b>Email:</b> <a data-email href="mailto:geral@exemplo.pt">geral@exemplo.pt</a></p>
         <table class="hours" id="hoursBig"></table>
-        <p class="note" style="margin-top:10px">Encerrada ao domingo e feriados. Fora de horas, veja as <a href="https://www.farmaciasdeservico.net/localidade/porto/porto">farmácias de serviço no Porto</a>.</p>
-        <h3 style="margin-top:28px">Contactos úteis</h3>
+        <p class="note" style="margin-top:10px" data-i="contactos_nota">Encerrada ao domingo e feriados. Fora de horas, veja as <a href="https://www.farmaciasdeservico.net/localidade/porto/porto">farmácias de serviço no Porto</a>.</p>
+        <h3 style="margin-top:28px" data-i="uteis_h">Contactos úteis</h3>
         <div class="useful">
-          <div><b>112</b>Emergência (INEM)</div>
-          <div><b>808 24 24 24</b>SNS 24</div>
-          <div><b>800 250 250</b>Centro de Informação Antivenenos</div>
+          <div data-i="util_112"><b>112</b>Emergência (INEM)</div>
+          <div data-i="util_sns"><b>808 24 24 24</b>SNS 24</div>
+          <div data-i="util_venenos"><b>800 250 250</b>Centro de Informação Antivenenos</div>
         </div>
       </div>
       <div>
@@ -315,13 +365,63 @@ footer a{color:#bfe5a3}
           <div class="mapfb">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             <b>Rua do Exemplo, 100</b>
-            <span>4000-000 Porto, ao lado do mercado</span>
-            <a class="btn sec" style="color:var(--gd)" href="https://www.google.com/maps/search/?api=1&query=Porto">Ver no Google Maps</a>
-            <span class="note">Nesta pré-visualização o mapa interativo não carrega. No site publicado aparece aqui o Google Maps com a localização exata.</span>
+            <span data-i="map_junto">4000-000 Porto, ao lado do mercado</span>
+            <a class="btn sec" style="color:var(--gd)" href="https://www.google.com/maps/search/?api=1&query=Porto" data-i="map_ver">Ver no Google Maps</a>
+            <span class="note" data-i="map_nota">Nesta pré-visualização o mapa interativo não carrega. No site publicado aparece aqui o Google Maps com a localização exata.</span>
           </div>
         </div>
-        <a class="btn pri" style="margin-top:16px" href="https://www.google.com/maps/dir/?api=1&destination=Porto">Obter direções</a>
+        <a class="btn pri" style="margin-top:16px" href="https://www.google.com/maps/dir/?api=1&destination=Porto" data-i="direcoes">Obter direções</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACIDADE -->
+<section class="page" id="p-privacidade">
+  <div class="band">
+    <div class="wrap legal" data-i="priv">
+      <h1>Política de privacidade</h1>
+      <p class="note">Última atualização: dezembro de 2026.</p>
+      <p>Esta política explica que dados pessoais a Farmácia Tiago Protótipo recolhe através deste site, para que os usa e quais são os seus direitos, de acordo com o Regulamento Geral sobre a Proteção de Dados (RGPD).</p>
+
+      <h2>Quem é o responsável pelos dados</h2>
+      <p>Farmácia Tiago Protótipo, <span data-c="morada">Rua do Exemplo, 100</span>, <span data-c="codigo_postal">4000-000 Porto</span>. Telefone <a data-tel href="tel:+351220000000">220 000 000</a>, email <a data-email href="mailto:geral@exemplo.pt">geral@exemplo.pt</a>.</p>
+
+      <h2>Que dados recolhemos</h2>
+      <p>Só recolhemos dados quando nos envia um pedido de marcação ou de reserva:</p>
+      <ul>
+        <li>nome próprio, apelido e telemóvel; email, se o indicar;</li>
+        <li>o serviço ou os medicamentos e produtos pedidos, o dia e o período preferidos e as observações que escrever;</li>
+        <li>se tiver receita médica, o número da receita e os códigos de acesso e de opção.</li>
+      </ul>
+      <p>Alguns destes dados, como os medicamentos e a receita, são dados de saúde e são tratados com especial cuidado.</p>
+
+      <h2>Para que usamos os dados</h2>
+      <p>Apenas para responder ao seu pedido: contactá-lo, confirmar a marcação, preparar a reserva e dispensar os medicamentos. Não usamos os dados para publicidade nem os vendemos ou cedemos a terceiros para esse fim.</p>
+
+      <h2>Com que fundamento</h2>
+      <p>No seu consentimento, dado ao enviar o formulário (artigos 6.º, n.º 1, alínea a), e 9.º, n.º 2, alínea a), do RGPD), e na prestação de cuidados de saúde e dispensa de medicamentos por profissionais sujeitos a sigilo (artigo 9.º, n.º 2, alínea h)). Pode retirar o consentimento a qualquer momento, sem afetar o que já foi feito.</p>
+
+      <h2>Durante quanto tempo guardamos os dados</h2>
+      <p>Os pedidos feitos no site são apagados automaticamente 6 meses depois de concluídos ou cancelados, salvo quando a lei obrigue a guardá-los por mais tempo.</p>
+
+      <h2>Quem tem acesso</h2>
+      <p>Apenas a equipa da farmácia autorizada. Para o site funcionar recorremos a prestadores que tratam os dados por nossa conta e segundo as nossas instruções:</p>
+      <ul>
+        <li>Supabase: base de dados onde ficam os pedidos, alojada na União Europeia;</li>
+        <li>Vercel: alojamento do site;</li>
+        <li>Resend: envio do email que avisa a farmácia de um pedido novo.</li>
+      </ul>
+      <p>Alguns destes prestadores têm sede fora da União Europeia. Nesses casos, a transferência está protegida pelas cláusulas contratuais-tipo aprovadas pela Comissão Europeia.</p>
+
+      <h2>Os seus direitos</h2>
+      <p>Pode pedir acesso aos seus dados, a sua correção ou o seu apagamento, a limitação ou a oposição ao tratamento e a portabilidade dos dados. Para isso, contacte-nos pelo telefone ou email acima, ou ao balcão. Se considerar que os seus direitos não foram respeitados, pode apresentar reclamação à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" target="_blank" rel="noopener">www.cnpd.pt</a>).</p>
+
+      <h2>Cookies e conteúdos externos</h2>
+      <p>Este site não usa cookies de publicidade nem de estatística. Para mostrar o mapa e os tipos de letra, carrega conteúdos da Google (Google Maps e Google Fonts), que recebem o endereço IP do seu dispositivo. As compras online são feitas no site da rede Farmácias Portuguesas, que tem a sua própria política de privacidade.</p>
+
+      <h2>Alterações</h2>
+      <p>Podemos atualizar esta política. A data da última atualização está indicada no topo da página.</p>
     </div>
   </div>
 </section>
@@ -329,10 +429,10 @@ footer a{color:#bfe5a3}
 
 <footer class="band">
   <div class="wrap">
-    <div><b>Farmácia Tiago Protótipo</b>Rua do Exemplo, 100<br>4000-000 Porto<br>220 000 000</div>
-    <div><b>Horário</b>Seg a sex 08h30–20h30<br>Sábado 09h00–13h00, 14h30–19h00<br>Domingo encerrada</div>
-    <div><b>Siga-nos</b>Redes sociais a indicar<br>Direção técnica: a indicar</div>
-    <div><b>Informação legal</b>Política de privacidade (a redigir)<br><a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a><br>Dados fictícios para demonstração</div>
+    <div><b>Farmácia Tiago Protótipo</b><span data-c="morada">Rua do Exemplo, 100</span><br><span data-c="codigo_postal">4000-000 Porto</span><br><span data-c="telefone">220 000 000</span></div>
+    <div><b data-i="foot_horario">Horário</b><span id="footHours">Seg a sex 08h30–20h30<br>Sábado 09h00–13h00, 14h30–19h00<br>Domingo encerrada</span></div>
+    <div><b data-i="foot_siga">Siga-nos</b><a data-fb href="https://www.facebook.com/">Facebook</a><br><span data-i="foot_dir">Direção técnica:</span> <span data-c="direcao_tecnica">a indicar</span></div>
+    <div data-i="foot_legal"><b>Informação legal</b><a href="#privacidade">Política de privacidade</a><br><a href="https://www.farmaciasportuguesas.pt/catalogo.html" target="_blank" rel="noopener">Registe-se para compras online</a><br><a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a><br>Dados fictícios para demonstração</div>
   </div>
 </footer>
 
@@ -348,88 +448,219 @@ const ICON={
   pe:'<path d="M9 25c-3 0-4-3-3-7l2-8c1-4 6-4 7 0l1 7c1 5-3 8-7 8z" fill="#6BB731"/><circle cx="16" cy="5" r="2" fill="#016545"/><circle cx="20" cy="7" r="1.7" fill="#016545"/><circle cx="22.5" cy="10.5" r="1.4" fill="#016545"/>',
   olho:'<path d="M3 14s4-7 11-7 11 7 11 7-4 7-11 7S3 14 3 14z" fill="none" stroke="#016545" stroke-width="2"/><circle cx="14" cy="14" r="4" fill="#6BB731"/>'
 };
-const SERV=[
-  {id:'glicemia',n:'Medição da glicemia',i:'gota',top:1,p:'Controle os seus valores de açúcar no sangue. Manter a glicemia dentro dos valores recomendados reduz o risco de complicações da diabetes.',prep:'Sem marcação'},
-  {id:'colesterol',n:'Colesterol total',i:'cor',top:1,p:'Medição rápida, de preferência de manhã. Em conjunto com a tensão arterial e a glicemia, ajuda a conhecer o seu risco cardiovascular.',prep:'Jejum de 12 h se quiser comparar com análises'},
-  {id:'trigliceridos',n:'Triglicéridos',i:'tubo',p:'Os triglicéridos são a forma como a gordura se armazena no organismo. Um valor alto aumenta o risco cardiovascular.',prep:'Em jejum e sem álcool nas 24 h anteriores'},
-  {id:'vacinas',n:'Vacinas e injetáveis',i:'seringa',top:1,p:'Administração de injetáveis e de vacinas não incluídas no Plano Nacional de Vacinação.',prep:'Traga a prescrição, se tiver'},
-  {id:'medicacao',n:'Preparação semanal da medicação',i:'caixa',p:'Organizamos a medicação da semana por dia e hora. Ideal para quem toma vários medicamentos e para familiares e cuidadores.',prep:'Combinamos a entrega semanal consigo'},
-  {id:'nutricao',n:'Nutrição',i:'maca',p:'Consultas para cuidar da alimentação e do peso, com foco na sua saúde e não só na balança.',prep:'Com marcação'},
-  {id:'podologia',n:'Podologia',i:'pe',p:'Avaliação do pé, tratamentos e conselhos sobre o corte das unhas, os cremes e o calçado mais indicado para si.',prep:'Com marcação'},
-  {id:'optometria',n:'Optometria e contactologia',i:'olho',p:'Rastreio visual gratuito, feito por optometristas licenciados e especializados nos cuidados da visão.',prep:'Gratuito, com marcação'}
-];
-const card=s=>`<article class="card"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${ICON[s.i]}</svg></div><h3>${s.n}</h3><div class="prep">${s.prep}</div><p>${s.p}</p><a class="btn sec" style="color:var(--gd)" href="#marcacoes" data-serv="${s.id}">Marcar</a></article>`;
-document.getElementById('allServ').innerHTML=SERV.map(card).join('');
-document.getElementById('topServ').innerHTML=SERV.filter(s=>s.top).map(card).join('');
-document.getElementById('servico').innerHTML=SERV.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');
+const T={"en": {"test": "Prototype with fictional data. The address, contact details and requests made here are not real.", "nav_inicio": "Home", "nav_servicos": "Services", "nav_marcacoes": "Bookings and reservations", "nav_saude": "Health and prevention", "nav_farmacia": "About us", "nav_contactos": "Contact", "btn_servico": "Book a service", "btn_reserva": "Reserve a medicine", "hoje": "Today at the pharmacy", "dt_horario": "Opening hours", "dt_morada": "Address", "dt_tel": "Phone", "servico_gaia": "Duty pharmacies in Porto", "mais_procurados": "Most requested services", "ver_todos": "<a href=\"#servicos\">See all 8 services</a>", "loja_h": "Shop online", "loja_p": "Sign up for online shopping and other benefits through the Farmácias Portuguesas network.", "loja_btn": "Sign up", "servicos_h": "Services", "marcacoes_h": "Bookings and reservations", "f_pretende": "What would you like to do?", "f_t_servico": "Book a service", "f_t_reserva": "Reserve a medicine", "f_servico": "Service", "f_produtos": "Medicines or products", "f_receita": "I have a medical prescription", "f_receita_nota": "You will find these codes in the text message or on the paper copy of the electronic prescription.", "f_rnum": "Prescription number <span class=\"opt\">(19 digits)</span>", "f_racesso": "Access code <span class=\"opt\">(6 digits)</span>", "f_ropcao": "Option code <span class=\"opt\">(optional)</span>", "f_data": "Preferred day", "f_periodo": "Time of day", "p_manha": "Morning", "p_tarde": "Afternoon", "p_qualquer": "Any time", "f_nome": "First name", "f_apelido": "Surname", "f_tel": "Mobile phone", "f_email": "Email <span class=\"opt\">(optional)</span>", "f_obs": "Notes", "f_rgpd": "I agree that Farmácia Tiago Protótipo may use this data only to reply to this request, under the <a href=\"#privacidade\" target=\"_blank\">privacy policy</a>.", "f_enviar": "Send request", "como_h": "How it works", "como_ol": "<li>Send your request with the day you prefer.</li><li>We call or text you to confirm the time, usually on the same working day.</li><li>Come to the pharmacy at the agreed time, or collect your reservation.</li>", "ligar_h": "Prefer to call?", "ligar_p": "<a data-tel href=\"tel:+351220000000\">220 000 000</a> (call to a Portuguese landline)", "horario_h": "Opening hours", "saude_h": "Health and prevention", "farmacia_h": "About us", "dir_tecnica": "Technical director:", "fb_p": "Follow us on <a data-fb href=\"https://www.facebook.com/\">Facebook</a>, where we share health tips and news.", "contactos_h": "Contact and opening hours", "contactos_p": "We are at Rua do Exemplo, 100, next to the market. Call us, write to us or drop by.", "contactos_dados": "<b>Address:</b> <span data-c=\"morada\">Rua do Exemplo, 100</span>, <span data-c=\"codigo_postal\">4000-000 Porto</span><br>\n        <b>Phone:</b> <a data-tel href=\"tel:+351220000000\">220 000 000</a><br>\n        <b>Email:</b> <a data-email href=\"mailto:geral@exemplo.pt\">geral@exemplo.pt</a>", "contactos_nota": "Closed on Sundays and public holidays. Outside opening hours, see the <a href=\"https://www.farmaciasdeservico.net/localidade/porto/porto\">duty pharmacies in Porto</a>.", "uteis_h": "Useful numbers", "util_112": "<b>112</b>Emergency (INEM)", "util_sns": "<b>808 24 24 24</b>SNS 24 health line", "util_venenos": "<b>800 250 250</b>Poison Information Centre", "map_junto": "4000-000 Porto, next to the market", "map_ver": "View on Google Maps", "map_nota": "The interactive map does not load in this preview. On the published site, Google Maps shows the exact location here.", "direcoes": "Get directions", "foot_horario": "Opening hours", "foot_siga": "Follow us", "foot_dir": "Technical director:", "foot_legal": "<b>Legal information</b><a href=\"#privacidade\">Privacy policy</a><br><a href=\"https://www.farmaciasportuguesas.pt/catalogo.html\" target=\"_blank\" rel=\"noopener\">Sign up for online shopping</a><br><a href=\"https://www.livroreclamacoes.pt\">Complaints Book</a><br>Fictional data for demonstration purposes", "priv": "\n      <h1>Privacy policy</h1>\n      <p class=\"note\">Last updated: December 2026.</p>\n      <p>This policy explains what personal data Farmácia Tiago Protótipo collects through this website, what it is used for and what your rights are, under the General Data Protection Regulation (GDPR).</p>\n\n      <h2>Who is responsible for the data</h2>\n      <p>Farmácia Tiago Protótipo, <span data-c=\"morada\">Rua do Exemplo, 100</span>, <span data-c=\"codigo_postal\">4000-000 Porto</span>, Portugal. Phone <a data-tel href=\"tel:+351220000000\">220 000 000</a>, email <a data-email href=\"mailto:geral@exemplo.pt\">geral@exemplo.pt</a>.</p>\n\n      <h2>What data we collect</h2>\n      <p>We only collect data when you send us a booking or reservation request:</p>\n      <ul>\n        <li>first name, surname and mobile number; email, if you provide it;</li>\n        <li>the service or the medicines and products requested, the preferred day and time of day, and any notes you write;</li>\n        <li>if you have a prescription, the prescription number and the access and option codes.</li>\n      </ul>\n      <p>Some of this data, such as the medicines and the prescription, is health data and is handled with particular care.</p>\n\n      <h2>What we use the data for</h2>\n      <p>Only to reply to your request: to contact you, confirm the booking, prepare the reservation and dispense the medicines. We do not use the data for advertising, nor do we sell it or pass it on to third parties for that purpose.</p>\n\n      <h2>Legal basis</h2>\n      <p>Your consent, given when you send the form (Articles 6(1)(a) and 9(2)(a) GDPR), and the provision of health care and dispensing of medicines by professionals bound by confidentiality (Article 9(2)(h)). You may withdraw your consent at any time, without affecting what has already been done.</p>\n\n      <h2>How long we keep the data</h2>\n      <p>Requests made on the website are deleted automatically 6 months after they are completed or cancelled, unless the law requires them to be kept for longer.</p>\n\n      <h2>Who has access</h2>\n      <p>Only authorised pharmacy staff. To run the website we use providers that process data on our behalf and according to our instructions:</p>\n      <ul>\n        <li>Supabase: the database where requests are stored, hosted in the European Union;</li>\n        <li>Vercel: website hosting;</li>\n        <li>Resend: sending the email that notifies the pharmacy of a new request.</li>\n      </ul>\n      <p>Some of these providers are based outside the European Union. In those cases, the transfer is protected by the standard contractual clauses approved by the European Commission.</p>\n\n      <h2>Your rights</h2>\n      <p>You may ask for access to your data, its correction or erasure, restriction of or objection to processing, and data portability. To do so, contact us by the phone or email above, or at the counter. If you believe your rights have not been respected, you may lodge a complaint with the Portuguese Data Protection Authority, CNPD (<a href=\"https://www.cnpd.pt\" target=\"_blank\" rel=\"noopener\">www.cnpd.pt</a>).</p>\n\n      <h2>Cookies and external content</h2>\n      <p>This website does not use advertising or analytics cookies. To show the map and the fonts, it loads content from Google (Google Maps and Google Fonts), which receives your device's IP address. Online purchases are made on the Farmácias Portuguesas website, which has its own privacy policy.</p>\n\n      <h2>Changes</h2>\n      <p>We may update this policy. The date of the last update is shown at the top of the page.</p>\n", "ph_produtos": "E.g.: Ben-u-ron 1 g, 1 box", "ph_tel": "9xx xxx xxx or +44…"}, "es": {"test": "Prototipo con datos ficticios. La dirección, los contactos y las solicitudes hechas aquí no son reales.", "nav_inicio": "Inicio", "nav_servicos": "Servicios", "nav_marcacoes": "Citas y reservas", "nav_saude": "Salud y prevención", "nav_farmacia": "La farmacia", "nav_contactos": "Contacto", "btn_servico": "Pedir cita para un servicio", "btn_reserva": "Reservar un medicamento", "hoje": "Hoy en la farmacia", "dt_horario": "Horario", "dt_morada": "Dirección", "dt_tel": "Teléfono", "servico_gaia": "Farmacias de guardia en Oporto", "mais_procurados": "Servicios más solicitados", "ver_todos": "<a href=\"#servicos\">Ver los 8 servicios</a>", "loja_h": "Compre en línea", "loja_p": "Regístrese para comprar en línea y obtener otras ventajas a través de la red Farmácias Portuguesas.", "loja_btn": "Regístrese", "servicos_h": "Servicios", "marcacoes_h": "Citas y reservas", "f_pretende": "¿Qué desea hacer?", "f_t_servico": "Pedir cita para un servicio", "f_t_reserva": "Reservar un medicamento", "f_servico": "Servicio", "f_produtos": "Medicamentos o productos", "f_receita": "Tengo receta médica", "f_receita_nota": "Encontrará estos códigos en el mensaje o en el papel de la receta electrónica.", "f_rnum": "Número de la receta <span class=\"opt\">(19 dígitos)</span>", "f_racesso": "Código de acceso <span class=\"opt\">(6 dígitos)</span>", "f_ropcao": "Código de opción <span class=\"opt\">(opcional)</span>", "f_data": "Día preferido", "f_periodo": "Franja horaria", "p_manha": "Mañana", "p_tarde": "Tarde", "p_qualquer": "Cualquier hora", "f_nome": "Nombre", "f_apelido": "Apellidos", "f_tel": "Móvil", "f_email": "Correo electrónico <span class=\"opt\">(opcional)</span>", "f_obs": "Observaciones", "f_rgpd": "Acepto que la Farmácia Tiago Protótipo utilice estos datos solo para responder a esta solicitud, según la <a href=\"#privacidade\" target=\"_blank\">política de privacidad</a>.", "f_enviar": "Enviar solicitud", "como_h": "Cómo funciona", "como_ol": "<li>Envíe la solicitud con el día que prefiera.</li><li>Le llamamos o enviamos un mensaje para confirmar la hora, normalmente el mismo día laborable.</li><li>Venga a la farmacia a la hora acordada o recoja su reserva.</li>", "ligar_h": "¿Prefiere llamar?", "ligar_p": "<a data-tel href=\"tel:+351220000000\">220 000 000</a> (llamada a la red fija portuguesa)", "horario_h": "Horario", "saude_h": "Salud y prevención", "farmacia_h": "La farmacia", "dir_tecnica": "Dirección técnica:", "fb_p": "Síganos en <a data-fb href=\"https://www.facebook.com/\">Facebook</a>, donde compartimos consejos de salud y novedades.", "contactos_h": "Contacto y horario", "contactos_p": "Estamos en la Rua do Exemplo, 100, junto al mercado. Llámenos, escríbanos o pase a vernos.", "contactos_dados": "<b>Dirección:</b> <span data-c=\"morada\">Rua do Exemplo, 100</span>, <span data-c=\"codigo_postal\">4000-000 Porto</span><br>\n        <b>Teléfono:</b> <a data-tel href=\"tel:+351220000000\">220 000 000</a><br>\n        <b>Correo electrónico:</b> <a data-email href=\"mailto:geral@exemplo.pt\">geral@exemplo.pt</a>", "contactos_nota": "Cerrada los domingos y festivos. Fuera de horario, consulte las <a href=\"https://www.farmaciasdeservico.net/localidade/porto/porto\">farmacias de guardia en Oporto</a>.", "uteis_h": "Teléfonos útiles", "util_112": "<b>112</b>Emergencias (INEM)", "util_sns": "<b>808 24 24 24</b>Línea de salud SNS 24", "util_venenos": "<b>800 250 250</b>Centro de Información Antivenenos", "map_junto": "4000-000 Porto, junto al mercado", "map_ver": "Ver en Google Maps", "map_nota": "En esta vista previa el mapa interactivo no se carga. En la web publicada aparece aquí Google Maps con la ubicación exacta.", "direcoes": "Cómo llegar", "foot_horario": "Horario", "foot_siga": "Síganos", "foot_dir": "Dirección técnica:", "foot_legal": "<b>Información legal</b><a href=\"#privacidade\">Política de privacidad</a><br><a href=\"https://www.farmaciasportuguesas.pt/catalogo.html\" target=\"_blank\" rel=\"noopener\">Regístrese para comprar en línea</a><br><a href=\"https://www.livroreclamacoes.pt\">Libro de Reclamaciones</a><br>Datos ficticios para demostración", "priv": "\n      <h1>Política de privacidad</h1>\n      <p class=\"note\">Última actualización: diciembre de 2026.</p>\n      <p>Esta política explica qué datos personales recoge la Farmácia Tiago Protótipo a través de esta web, para qué los utiliza y cuáles son sus derechos, de acuerdo con el Reglamento General de Protección de Datos (RGPD).</p>\n\n      <h2>Responsable de los datos</h2>\n      <p>Farmácia Tiago Protótipo, <span data-c=\"morada\">Rua do Exemplo, 100</span>, <span data-c=\"codigo_postal\">4000-000 Porto</span>, Portugal. Teléfono <a data-tel href=\"tel:+351220000000\">220 000 000</a>, correo electrónico <a data-email href=\"mailto:geral@exemplo.pt\">geral@exemplo.pt</a>.</p>\n\n      <h2>Qué datos recogemos</h2>\n      <p>Solo recogemos datos cuando nos envía una solicitud de cita o de reserva:</p>\n      <ul>\n        <li>nombre, apellidos y móvil; correo electrónico, si lo indica;</li>\n        <li>el servicio o los medicamentos y productos solicitados, el día y la franja horaria preferidos y las observaciones que escriba;</li>\n        <li>si tiene receta médica, el número de la receta y los códigos de acceso y de opción.</li>\n      </ul>\n      <p>Algunos de estos datos, como los medicamentos y la receta, son datos de salud y se tratan con especial cuidado.</p>\n\n      <h2>Para qué usamos los datos</h2>\n      <p>Solo para responder a su solicitud: contactarle, confirmar la cita, preparar la reserva y dispensar los medicamentos. No usamos los datos con fines publicitarios ni los vendemos o cedemos a terceros con ese fin.</p>\n\n      <h2>Base jurídica</h2>\n      <p>Su consentimiento, dado al enviar el formulario (artículos 6.1.a y 9.2.a del RGPD), y la prestación de asistencia sanitaria y dispensación de medicamentos por profesionales sujetos a secreto (artículo 9.2.h). Puede retirar su consentimiento en cualquier momento, sin que ello afecte a lo ya realizado.</p>\n\n      <h2>Cuánto tiempo guardamos los datos</h2>\n      <p>Las solicitudes hechas en la web se eliminan automáticamente 6 meses después de completadas o canceladas, salvo que la ley obligue a conservarlas durante más tiempo.</p>\n\n      <h2>Quién tiene acceso</h2>\n      <p>Solo el personal autorizado de la farmacia. Para que la web funcione recurrimos a proveedores que tratan los datos por cuenta nuestra y según nuestras instrucciones:</p>\n      <ul>\n        <li>Supabase: base de datos donde se guardan las solicitudes, alojada en la Unión Europea;</li>\n        <li>Vercel: alojamiento de la web;</li>\n        <li>Resend: envío del correo que avisa a la farmacia de una nueva solicitud.</li>\n      </ul>\n      <p>Algunos de estos proveedores tienen sede fuera de la Unión Europea. En esos casos, la transferencia está protegida por las cláusulas contractuales tipo aprobadas por la Comisión Europea.</p>\n\n      <h2>Sus derechos</h2>\n      <p>Puede solicitar el acceso a sus datos, su rectificación o supresión, la limitación u oposición al tratamiento y la portabilidad de los datos. Para ello, contáctenos por el teléfono o correo indicados arriba, o en el mostrador. Si considera que no se han respetado sus derechos, puede presentar una reclamación ante la autoridad portuguesa de protección de datos, CNPD (<a href=\"https://www.cnpd.pt\" target=\"_blank\" rel=\"noopener\">www.cnpd.pt</a>).</p>\n\n      <h2>Cookies y contenidos externos</h2>\n      <p>Esta web no utiliza cookies publicitarias ni de estadística. Para mostrar el mapa y los tipos de letra, carga contenidos de Google (Google Maps y Google Fonts), que reciben la dirección IP de su dispositivo. Las compras en línea se hacen en la web de la red Farmácias Portuguesas, que tiene su propia política de privacidad.</p>\n\n      <h2>Cambios</h2>\n      <p>Podemos actualizar esta política. La fecha de la última actualización figura al principio de la página.</p>\n", "ph_produtos": "Ej.: Ben-u-ron 1 g, 1 caja", "ph_tel": "9xx xxx xxx o +34…"}};
+const CDEF_T={"en": {"inicio_local": "Centro do Porto", "inicio_titulo": "More than medicines, we care for you", "inicio_subtitulo": "Friendly advice, health services and your medicines ready to collect. We are on Rua do Exemplo, next to the market.", "servicos_intro": "Quick health checks, vaccines and consultations, without leaving the neighbourhood. Some services need a booking or fasting; we always tell you how to prepare.", "marcacoes_intro": "Tell us what you need and we will confirm by phone or email. Reserved medicines will be ready to collect at the pharmacy; if you need a prescription, bring it with you or enter the electronic prescription code.", "saude_intro": "Practical advice from our team to prevent and manage the most common conditions. This information does not replace advice from your doctor or pharmacist.", "farmacia_texto": "Farmácia Tiago Protótipo is a fictional neighbourhood pharmacy, created to show what a modern pharmacy website can look like: friendly, clear and easy to use on a phone.\n\nThis is where the pharmacy's story, team, network and partner benefits for customers go."}, "es": {"inicio_local": "Centro do Porto", "inicio_titulo": "Más que medicamentos, cuidamos de usted", "inicio_subtitulo": "Asesoramiento cercano, servicios de salud y sus medicamentos listos para recoger. Estamos en la Rua do Exemplo, junto al mercado.", "servicos_intro": "Mediciones rápidas, vacunas y consultas sin salir del barrio. Algunos servicios requieren cita previa o ayuno; siempre le indicamos cómo prepararse.", "marcacoes_intro": "Díganos lo que necesita y se lo confirmamos por teléfono o correo electrónico. Las reservas de medicamentos quedan listas para recoger en la farmacia; si necesita receta, tráigala o indique el código de la receta electrónica.", "saude_intro": "Consejos prácticos de nuestro equipo para prevenir y controlar las enfermedades más comunes. Esta información no sustituye el consejo de su médico o farmacéutico.", "farmacia_texto": "La Farmácia Tiago Protótipo es una farmacia de barrio ficticia, creada para mostrar cómo puede ser la web de una farmacia moderna: cercana, clara y fácil de usar en el móvil.\n\nAquí va la historia de la farmacia, el equipo, la red a la que pertenece y los acuerdos con ventajas para los clientes."}};
+const LANGS=['pt','en','es'];
+let LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;const s=localStorage.getItem('lang');if(LANGS.includes(s))return s}catch(e){}const n=(navigator.language||'pt').slice(0,2).toLowerCase();return LANGS.includes(n)?n:'pt'})();
+const L={
+ pt:{days:['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'],short:['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],closed:'Encerrada',today:' (hoje)',wk:'Seg a sex',sun_closed:'encerrada',
+   hm:m=>String(Math.floor(m/60)).padStart(2,'0')+'h'+String(m%60).padStart(2,'0'),
+   open:t=>'Aberto, fecha às '+t,opensAt:t=>'Fechado, abre às '+t,opensDay:(d,t)=>'Fechado, abre '+d+' às '+t,tomorrow:'amanhã',dayLow:d=>d.toLowerCase(),shut:'Fechado',book:'Marcar',
+   e_prod:'Indique os medicamentos ou produtos que quer reservar.',e_rnum:'O número da receita tem 19 dígitos.',e_racc:'O código de acesso tem 6 dígitos.',e_ropc:'O código de opção tem 4 dígitos. Se não o tiver, deixe em branco.',
+   e_nome:'Indique o seu nome próprio.',e_apel:'Indique o seu apelido.',e_tel0:'Indique o seu número de telemóvel.',e_tel:'Indique um número de telemóvel válido: português (9xx xxx xxx) ou internacional começado por +.',
+   e_mail:'O email não parece válido. Corrija-o ou deixe em branco.',e_dia:'Nesse dia a farmácia está encerrada. Escolha outro dia.',e_rgpd:'Precisamos da sua autorização para usar os dados.',e_send:'Não foi possível enviar o pedido. Tente de novo ou ligue-nos.',
+   sending:'A enviar…',send:'Enviar pedido',ok_h:'Pedido enviado',ok:(n,w,t)=>`Obrigado, ${n}. Recebemos o seu pedido de ${w} e vamos contactá-lo pelo ${t} para confirmar.`,reserva:'reserva de medicamentos',again:'Fazer outro pedido',preview:'Nesta pré-visualização o pedido não é enviado à farmácia.'},
+ en:{days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],closed:'Closed',today:' (today)',wk:'Mon to Fri',sun_closed:'closed',
+   hm:m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),
+   open:t=>'Open, closes at '+t,opensAt:t=>'Closed, opens at '+t,opensDay:(d,t)=>'Closed, opens '+d+' at '+t,tomorrow:'tomorrow',dayLow:d=>'on '+d,shut:'Closed',book:'Book',
+   e_prod:'Please tell us which medicines or products you want to reserve.',e_rnum:'The prescription number has 19 digits.',e_racc:'The access code has 6 digits.',e_ropc:'The option code has 4 digits. If you do not have one, leave it blank.',
+   e_nome:'Please enter your first name.',e_apel:'Please enter your surname.',e_tel0:'Please enter your mobile number.',e_tel:'Please enter a valid mobile number: Portuguese (9xx xxx xxx) or international starting with +.',
+   e_mail:'The email does not look valid. Please correct it or leave it blank.',e_dia:'The pharmacy is closed on that day. Please choose another day.',e_rgpd:'We need your permission to use your data.',e_send:'We could not send your request. Please try again or call us.',
+   sending:'Sending…',send:'Send request',ok_h:'Request sent',ok:(n,w,t)=>`Thank you, ${n}. We have received your request for ${w} and will contact you on ${t} to confirm.`,reserva:'a medicine reservation',again:'Make another request',preview:'In this preview the request is not sent to the pharmacy.'},
+ es:{days:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],short:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],closed:'Cerrada',today:' (hoy)',wk:'Lun a vie',sun_closed:'cerrada',
+   hm:m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),
+   open:t=>'Abierto, cierra a las '+t,opensAt:t=>'Cerrado, abre a las '+t,opensDay:(d,t)=>'Cerrado, abre '+d+' a las '+t,tomorrow:'mañana',dayLow:d=>'el '+d.toLowerCase(),shut:'Cerrado',book:'Pedir cita',
+   e_prod:'Indique los medicamentos o productos que quiere reservar.',e_rnum:'El número de la receta tiene 19 dígitos.',e_racc:'El código de acceso tiene 6 dígitos.',e_ropc:'El código de opción tiene 4 dígitos. Si no lo tiene, déjelo en blanco.',
+   e_nome:'Indique su nombre.',e_apel:'Indique sus apellidos.',e_tel0:'Indique su número de móvil.',e_tel:'Indique un móvil válido: portugués (9xx xxx xxx) o internacional empezando por +.',
+   e_mail:'El correo electrónico no parece válido. Corríjalo o déjelo en blanco.',e_dia:'Ese día la farmacia está cerrada. Elija otro día.',e_rgpd:'Necesitamos su autorización para usar los datos.',e_send:'No se ha podido enviar la solicitud. Inténtelo de nuevo o llámenos.',
+   sending:'Enviando…',send:'Enviar solicitud',ok_h:'Solicitud enviada',ok:(n,w,t)=>`Gracias, ${n}. Hemos recibido su solicitud de ${w} y le contactaremos en el ${t} para confirmarla.`,reserva:'reserva de medicamentos',again:'Hacer otra solicitud',preview:'En esta vista previa la solicitud no se envía a la farmacia.'}
+};
+const t_=k=>L[LANG][k];
+const loc=(o,f)=>(LANG!=='pt'&&o[f+'_'+LANG])||o[f];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let SERV=[{"slug": "glicemia", "nome": "Medição da glicemia", "icone": "gota", "destaque": true, "descricao": "Controle os seus valores de açúcar no sangue. Manter a glicemia dentro dos valores recomendados reduz o risco de complicações da diabetes.", "preparacao": "Sem marcação", "nome_en": "Blood glucose test", "descricao_en": "Check your blood sugar levels. Keeping blood glucose within the recommended range lowers the risk of diabetes complications.", "preparacao_en": "No booking needed", "nome_es": "Medición de la glucemia", "descricao_es": "Controle sus niveles de azúcar en sangre. Mantener la glucemia en los valores recomendados reduce el riesgo de complicaciones de la diabetes.", "preparacao_es": "Sin cita previa"}, {"slug": "colesterol", "nome": "Colesterol total", "icone": "cor", "destaque": true, "descricao": "Medição rápida, de preferência de manhã. Em conjunto com a tensão arterial e a glicemia, ajuda a conhecer o seu risco cardiovascular.", "preparacao": "Jejum de 12 h se quiser comparar com análises", "nome_en": "Total cholesterol", "descricao_en": "A quick test, preferably in the morning. Together with blood pressure and blood glucose, it helps you understand your cardiovascular risk.", "preparacao_en": "12-hour fast if you want to compare with lab tests", "nome_es": "Colesterol total", "descricao_es": "Medición rápida, preferiblemente por la mañana. Junto con la tensión arterial y la glucemia, ayuda a conocer su riesgo cardiovascular.", "preparacao_es": "Ayuno de 12 h si quiere compararlo con análisis"}, {"slug": "trigliceridos", "nome": "Triglicéridos", "icone": "tubo", "descricao": "Os triglicéridos são a forma como a gordura se armazena no organismo. Um valor alto aumenta o risco cardiovascular.", "preparacao": "Em jejum e sem álcool nas 24 h anteriores", "nome_en": "Triglycerides", "descricao_en": "Triglycerides are the form in which fat is stored in the body. A high level increases cardiovascular risk.", "preparacao_en": "Fasting and no alcohol in the previous 24 hours", "nome_es": "Triglicéridos", "descricao_es": "Los triglicéridos son la forma en que la grasa se almacena en el organismo. Un valor alto aumenta el riesgo cardiovascular.", "preparacao_es": "En ayunas y sin alcohol en las 24 h anteriores"}, {"slug": "vacinas", "nome": "Vacinas e injetáveis", "icone": "seringa", "destaque": true, "descricao": "Administração de injetáveis e de vacinas não incluídas no Plano Nacional de Vacinação.", "preparacao": "Traga a prescrição, se tiver", "nome_en": "Vaccines and injections", "descricao_en": "Administration of injections and of vaccines not included in the National Vaccination Programme.", "preparacao_en": "Bring the prescription, if you have one", "nome_es": "Vacunas e inyectables", "descricao_es": "Administración de inyectables y de vacunas no incluidas en el Plan Nacional de Vacunación.", "preparacao_es": "Traiga la prescripción, si la tiene"}, {"slug": "medicacao", "nome": "Preparação semanal da medicação", "icone": "caixa", "descricao": "Organizamos a medicação da semana por dia e hora. Ideal para quem toma vários medicamentos e para familiares e cuidadores.", "preparacao": "Combinamos a entrega semanal consigo", "nome_en": "Weekly medication organiser", "descricao_en": "We organise your week's medication by day and time. Ideal for people taking several medicines, and for family members and carers.", "preparacao_en": "We arrange weekly collection with you", "nome_es": "Preparación semanal de la medicación", "descricao_es": "Organizamos la medicación de la semana por día y hora. Ideal para quien toma varios medicamentos y para familiares y cuidadores.", "preparacao_es": "Acordamos con usted la entrega semanal"}, {"slug": "nutricao", "nome": "Nutrição", "icone": "maca", "descricao": "Consultas para cuidar da alimentação e do peso, com foco na sua saúde e não só na balança.", "preparacao": "Com marcação", "nome_en": "Nutrition", "descricao_en": "Consultations to look after your diet and weight, focusing on your health and not just the scales.", "preparacao_en": "By appointment", "nome_es": "Nutrición", "descricao_es": "Consultas para cuidar la alimentación y el peso, centradas en su salud y no solo en la báscula.", "preparacao_es": "Con cita previa"}, {"slug": "podologia", "nome": "Podologia", "icone": "pe", "descricao": "Avaliação do pé, tratamentos e conselhos sobre o corte das unhas, os cremes e o calçado mais indicado para si.", "preparacao": "Com marcação", "nome_en": "Podiatry", "descricao_en": "Foot assessment, treatments and advice on nail cutting, creams and the right footwear for you.", "preparacao_en": "By appointment", "nome_es": "Podología", "descricao_es": "Evaluación del pie, tratamientos y consejos sobre el corte de uñas, las cremas y el calzado más adecuado para usted.", "preparacao_es": "Con cita previa"}, {"slug": "optometria", "nome": "Optometria e contactologia", "icone": "olho", "descricao": "Rastreio visual gratuito, feito por optometristas licenciados e especializados nos cuidados da visão.", "preparacao": "Gratuito, com marcação", "nome_en": "Optometry and contact lenses", "descricao_en": "Free eye screening, carried out by qualified optometrists specialised in eye care.", "preparacao_en": "Free, by appointment", "nome_es": "Optometría y contactología", "descricao_es": "Revisión visual gratuita, realizada por ópticos-optometristas titulados y especializados en el cuidado de la vista.", "preparacao_es": "Gratuita, con cita previa"}];
+const card=s=>`<article class="card"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${ICON[s.icone]||ICON.gota}</svg></div><h3>${esc(loc(s,'nome'))}</h3><div class="prep">${esc(loc(s,'preparacao'))}</div><p>${esc(loc(s,'descricao'))}</p><a class="btn sec" style="color:var(--gd)" href="#marcacoes" data-serv="${esc(s.slug)}">${t_('book')}</a></article>`;
+const renderServ=()=>{
+  document.getElementById('allServ').innerHTML=SERV.map(card).join('');
+  document.getElementById('topServ').innerHTML=SERV.filter(s=>s.destaque).slice(0,3).map(card).join('');
+  const sel=document.getElementById('servico'),cur=sel.value;
+  sel.innerHTML=SERV.map(s=>`<option value="${esc(s.slug)}">${esc(loc(s,'nome'))}</option>`).join('');
+  if(cur)sel.value=cur;
+};
 
-const ARTS=[
-  {t:'Hipertensão arterial',p:'A tensão alta raramente dá sintomas, mas aumenta o risco de AVC, enfarte e doença renal. Medir com regularidade é a melhor forma de a detetar.',l:['Considera-se tensão alta quando os valores medidos em repouso ficam, de forma repetida, em 140/90 mmHg ou mais.','Reduza o sal: prefira ervas aromáticas e evite enchidos, sopas instantâneas e aperitivos salgados.','Caminhe 30 minutos na maioria dos dias e mantenha um peso saudável.','Se toma medicação, não a suspenda por iniciativa própria, mesmo quando os valores estão bons.']},
-  {t:'Risco cardiovascular',p:'O risco de doença do coração resulta da soma de vários fatores: tensão arterial, colesterol, glicemia, tabaco, peso, idade e história familiar.',l:['Conhecer os seus valores é o primeiro passo: fazemos as medições na farmácia em poucos minutos.','Deixar de fumar é a mudança com maior impacto no risco.','Uma alimentação de tipo mediterrânico, com legumes, fruta, leguminosas, peixe e azeite, protege o coração.','Leve os resultados ao seu médico de família para avaliar o risco global.']},
-  {t:'Doenças osteoarticulares',p:'Artroses, osteoporose e dores nas costas afetam a mobilidade e a qualidade de vida, sobretudo com a idade.',l:['O exercício regular e adaptado, como caminhar, nadar ou fazer hidroginástica, mantém as articulações e os músculos ativos.','Cálcio e vitamina D são importantes para os ossos; fale connosco antes de iniciar suplementos.','Evite quedas em casa: boa iluminação, tapetes fixos e calçado fechado.','Dor persistente, inchaço ou rigidez de manhã devem ser avaliados pelo médico.']},
-  {t:'Saúde da mulher',p:'Em cada fase da vida há cuidados próprios, da contraceção à gravidez e à menopausa.',l:['Faça os rastreios recomendados: cancro do colo do útero e cancro da mama, conforme a idade.','Na gravidez ou a amamentar, confirme sempre connosco antes de tomar qualquer medicamento ou suplemento.','Na menopausa, afrontamentos, alterações do sono e saúde óssea merecem acompanhamento.','Tire as suas dúvidas sobre contraceção de emergência ao balcão, com total discrição.']},
-  {t:'Depressão',p:'A depressão é uma doença comum e tratável. Tristeza persistente, perda de interesse, alterações do sono e cansaço durante mais de duas semanas merecem atenção.',l:['Fale com alguém de confiança e procure o seu médico de família.','Os antidepressivos demoram algumas semanas a fazer efeito: não desista nem pare o tratamento sem falar com o médico.','Rotinas de sono, atividade física e contacto com outras pessoas ajudam na recuperação.','Para apoio psicológico pode ligar para o SNS 24 (808 24 24 24). Em situação de crise, ligue 112.']}
-];
-document.getElementById('arts').innerHTML=ARTS.map((a,i)=>`<details class="art"${i?'':' open'}><summary>${a.t}</summary><p>${a.p}</p><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+let ARTS=[{"titulo": "Hipertensão arterial", "resumo": "A tensão alta raramente dá sintomas, mas aumenta o risco de AVC, enfarte e doença renal. Medir com regularidade é a melhor forma de a detetar.", "corpo": "- Considera-se tensão alta quando os valores medidos em repouso ficam, de forma repetida, em 140/90 mmHg ou mais.\n- Reduza o sal: prefira ervas aromáticas e evite enchidos, sopas instantâneas e aperitivos salgados.\n- Caminhe 30 minutos na maioria dos dias e mantenha um peso saudável.\n- Se toma medicação, não a suspenda por iniciativa própria, mesmo quando os valores estão bons.", "titulo_en": "High blood pressure", "resumo_en": "High blood pressure rarely causes symptoms, but it increases the risk of stroke, heart attack and kidney disease. Measuring it regularly is the best way to detect it.", "corpo_en": "- Blood pressure is considered high when readings taken at rest are repeatedly 140/90 mmHg or above.\n- Cut down on salt: use herbs instead and avoid cured meats, instant soups and salty snacks.\n- Walk for 30 minutes on most days and keep a healthy weight.\n- If you take medication, do not stop it on your own, even when your readings are good.", "titulo_es": "Hipertensión arterial", "resumo_es": "La tensión alta rara vez da síntomas, pero aumenta el riesgo de ictus, infarto y enfermedad renal. Medirla con regularidad es la mejor forma de detectarla.", "corpo_es": "- Se considera tensión alta cuando los valores medidos en reposo son, de forma repetida, de 140/90 mmHg o más.\n- Reduzca la sal: use hierbas aromáticas y evite embutidos, sopas instantáneas y aperitivos salados.\n- Camine 30 minutos casi todos los días y mantenga un peso saludable.\n- Si toma medicación, no la deje por su cuenta, aunque los valores estén bien."}, {"titulo": "Risco cardiovascular", "resumo": "O risco de doença do coração resulta da soma de vários fatores: tensão arterial, colesterol, glicemia, tabaco, peso, idade e história familiar.", "corpo": "- Conhecer os seus valores é o primeiro passo: fazemos as medições na farmácia em poucos minutos.\n- Deixar de fumar é a mudança com maior impacto no risco.\n- Uma alimentação de tipo mediterrânico, com legumes, fruta, leguminosas, peixe e azeite, protege o coração.\n- Leve os resultados ao seu médico de família para avaliar o risco global.", "titulo_en": "Cardiovascular risk", "resumo_en": "The risk of heart disease is the sum of several factors: blood pressure, cholesterol, blood glucose, smoking, weight, age and family history.", "corpo_en": "- Knowing your numbers is the first step: we take the measurements at the pharmacy in a few minutes.\n- Stopping smoking is the change with the biggest impact on your risk.\n- A Mediterranean-style diet, with vegetables, fruit, pulses, fish and olive oil, protects the heart.\n- Take your results to your GP to assess your overall risk.", "titulo_es": "Riesgo cardiovascular", "resumo_es": "El riesgo de enfermedad del corazón es la suma de varios factores: tensión arterial, colesterol, glucemia, tabaco, peso, edad e historia familiar.", "corpo_es": "- Conocer sus valores es el primer paso: hacemos las mediciones en la farmacia en pocos minutos.\n- Dejar de fumar es el cambio con mayor impacto en el riesgo.\n- Una alimentación de tipo mediterráneo, con verduras, fruta, legumbres, pescado y aceite de oliva, protege el corazón.\n- Lleve los resultados a su médico de cabecera para valorar el riesgo global."}, {"titulo": "Doenças osteoarticulares", "resumo": "Artroses, osteoporose e dores nas costas afetam a mobilidade e a qualidade de vida, sobretudo com a idade.", "corpo": "- O exercício regular e adaptado, como caminhar, nadar ou fazer hidroginástica, mantém as articulações e os músculos ativos.\n- Cálcio e vitamina D são importantes para os ossos; fale connosco antes de iniciar suplementos.\n- Evite quedas em casa: boa iluminação, tapetes fixos e calçado fechado.\n- Dor persistente, inchaço ou rigidez de manhã devem ser avaliados pelo médico.", "titulo_en": "Bone and joint conditions", "resumo_en": "Osteoarthritis, osteoporosis and back pain affect mobility and quality of life, especially with age.", "corpo_en": "- Regular, suitable exercise such as walking, swimming or water aerobics keeps joints and muscles active.\n- Calcium and vitamin D matter for your bones; talk to us before starting supplements.\n- Prevent falls at home: good lighting, non-slip rugs and closed shoes.\n- Persistent pain, swelling or morning stiffness should be checked by a doctor.", "titulo_es": "Enfermedades osteoarticulares", "resumo_es": "La artrosis, la osteoporosis y el dolor de espalda afectan a la movilidad y a la calidad de vida, sobre todo con la edad.", "corpo_es": "- El ejercicio regular y adaptado, como caminar, nadar o hacer aquagym, mantiene activos las articulaciones y los músculos.\n- El calcio y la vitamina D son importantes para los huesos; consúltenos antes de empezar a tomar suplementos.\n- Evite caídas en casa: buena iluminación, alfombras fijas y calzado cerrado.\n- El dolor persistente, la hinchazón o la rigidez por la mañana deben ser valorados por el médico."}, {"titulo": "Saúde da mulher", "resumo": "Em cada fase da vida há cuidados próprios, da contraceção à gravidez e à menopausa.", "corpo": "- Faça os rastreios recomendados: cancro do colo do útero e cancro da mama, conforme a idade.\n- Na gravidez ou a amamentar, confirme sempre connosco antes de tomar qualquer medicamento ou suplemento.\n- Na menopausa, afrontamentos, alterações do sono e saúde óssea merecem acompanhamento.\n- Tire as suas dúvidas sobre contraceção de emergência ao balcão, com total discrição.", "titulo_en": "Women's health", "resumo_en": "Each stage of life calls for its own care, from contraception to pregnancy and the menopause.", "corpo_en": "- Have the recommended screenings: cervical cancer and breast cancer, according to your age.\n- If you are pregnant or breastfeeding, always check with us before taking any medicine or supplement.\n- During the menopause, hot flushes, sleep changes and bone health deserve follow-up.\n- Ask us about emergency contraception at the counter, in complete confidence.", "titulo_es": "Salud de la mujer", "resumo_es": "Cada etapa de la vida requiere sus propios cuidados, desde la anticoncepción hasta el embarazo y la menopausia.", "corpo_es": "- Hágase los cribados recomendados: cáncer de cuello de útero y cáncer de mama, según la edad.\n- Si está embarazada o dando el pecho, consúltenos siempre antes de tomar cualquier medicamento o suplemento.\n- En la menopausia, los sofocos, los cambios en el sueño y la salud ósea merecen seguimiento.\n- Resuelva sus dudas sobre la anticoncepción de emergencia en el mostrador, con total discreción."}, {"titulo": "Depressão", "resumo": "A depressão é uma doença comum e tratável. Tristeza persistente, perda de interesse, alterações do sono e cansaço durante mais de duas semanas merecem atenção.", "corpo": "- Fale com alguém de confiança e procure o seu médico de família.\n- Os antidepressivos demoram algumas semanas a fazer efeito: não desista nem pare o tratamento sem falar com o médico.\n- Rotinas de sono, atividade física e contacto com outras pessoas ajudam na recuperação.\n- Para apoio psicológico pode ligar para o SNS 24 (808 24 24 24). Em situação de crise, ligue 112.", "titulo_en": "Depression", "resumo_en": "Depression is a common, treatable illness. Persistent sadness, loss of interest, sleep changes and tiredness for more than two weeks deserve attention.", "corpo_en": "- Talk to someone you trust and see your GP.\n- Antidepressants take a few weeks to work: do not give up or stop treatment without talking to your doctor.\n- Sleep routines, physical activity and contact with other people help recovery.\n- For psychological support you can call SNS 24 (808 24 24 24). In a crisis, call 112.", "titulo_es": "Depresión", "resumo_es": "La depresión es una enfermedad común y tratable. La tristeza persistente, la pérdida de interés, los cambios en el sueño y el cansancio durante más de dos semanas merecen atención.", "corpo_es": "- Hable con alguien de confianza y acuda a su médico de cabecera.\n- Los antidepresivos tardan unas semanas en hacer efecto: no abandone ni deje el tratamiento sin hablar con el médico.\n- Las rutinas de sueño, la actividad física y el contacto con otras personas ayudan a la recuperación.\n- Para apoyo psicológico puede llamar al SNS 24 (808 24 24 24). En caso de crisis, llame al 112."}];
+const corpoHtml=t=>{
+  let out='',list=[];
+  const flush=()=>{if(list.length){out+='<ul>'+list.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';list=[]}};
+  for(const raw of String(t||'').split('\n')){
+    const l=raw.trim();
+    if(/^[-•]\s+/.test(l))list.push(l.replace(/^[-•]\s+/,''));
+    else{flush();if(l)out+=`<p>${esc(l)}</p>`}
+  }
+  flush();return out;
+};
+const renderArts=()=>{
+  if(!ARTS.length)return;
+  document.getElementById('arts').innerHTML=ARTS.map((a,i)=>`<details class="art"${i?'':' open'}><summary>${esc(loc(a,'titulo'))}</summary><p>${esc(loc(a,'resumo'))}</p>${corpoHtml(loc(a,'corpo'))}</details>`).join('');
+};
 
 // horário: [dia 0=domingo] -> intervalos em minutos
-const H={1:[[510,1230]],2:[[510,1230]],3:[[510,1230]],4:[[510,1230]],5:[[510,1230]],6:[[540,780],[870,1140]],0:[]};
-const DN=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
-const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+'h'+String(m%60).padStart(2,'0');
-const txt=d=>H[d].length?H[d].map(r=>hm(r[0])+'–'+hm(r[1])).join(', '):'Encerrada';
+let H={1:[[510,1230]],2:[[510,1230]],3:[[510,1230]],4:[[510,1230]],5:[[510,1230]],6:[[540,780],[870,1140]],0:[]};
+const hm=m=>t_('hm')(m);
+const txt=d=>H[d]&&H[d].length?H[d].map(r=>hm(r[0])+'–'+hm(r[1])).join(', '):t_('closed');
 const now=new Date(),today=now.getDay(),mins=now.getHours()*60+now.getMinutes();
-const rows=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===today?'today':''}"><td>${DN[d]}${d===today?' (hoje)':''}</td><td>${txt(d)}</td></tr>`).join('');
-document.getElementById('hoursBig').innerHTML=rows;
-document.getElementById('hoursSmall').innerHTML=rows;
-{
-  const open=H[today].find(r=>mins>=r[0]&&mins<r[1]);
+const renderHours=()=>{
+  const DN=t_('days');
+  const rows=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===today?'today':''}"><td>${DN[d]}${d===today?t_('today'):''}</td><td>${txt(d)}</td></tr>`).join('');
+  document.getElementById('hoursBig').innerHTML=rows;
+  document.getElementById('hoursSmall').innerHTML=rows;
+  const same=[1,2,3,4,5].every(d=>txt(d)===txt(1));
+  document.getElementById('footHours').innerHTML=(same?t_('wk')+' '+txt(1):[1,2,3,4,5].map(d=>t_('short')[d]+' '+txt(d)).join('<br>'))+'<br>'+DN[6]+' '+txt(6)+'<br>'+DN[0]+' '+(H[0].length?txt(0):t_('sun_closed'));
+  const open=(H[today]||[]).find(r=>mins>=r[0]&&mins<r[1]);
   let msg;
-  if(open){msg='Aberto, fecha às '+hm(open[1]);}
+  if(open){msg=t_('open')(hm(open[1]));}
   else{
-    const later=H[today].find(r=>r[0]>mins);
-    if(later)msg='Fechado, abre às '+hm(later[0]);
-    else{let d=today,k=0;do{d=(d+1)%7;k++}while(!H[d].length&&k<7);msg='Fechado, abre '+(k===1?'amanhã':DN[d].toLowerCase())+' às '+hm(H[d][0][0]);}
+    const later=(H[today]||[]).find(r=>r[0]>mins);
+    if(later)msg=t_('opensAt')(hm(later[0]));
+    else{let d=today,k=0;do{d=(d+1)%7;k++}while(!(H[d]&&H[d].length)&&k<7);msg=H[d]&&H[d].length?t_('opensDay')(k===1?t_('tomorrow'):t_('dayLow')(DN[d]),hm(H[d][0][0])):t_('shut');}
   }
   document.getElementById('todayHours').textContent=txt(today);
   const s=document.getElementById('status');
   s.innerHTML=`<span class="dot${open?'':' off'}"></span><span></span>`;
   s.lastChild.textContent=msg;
+};
+
+const applyTexts=C=>{
+  for(const el of document.querySelectorAll('[data-c]')){const v=C[el.dataset.c];if(v)el.textContent=v}
+  for(const el of document.querySelectorAll('[data-cp]')){const v=C[el.dataset.cp];if(v)el.innerHTML=v.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('')}
+  if(C.telefone){const d=C.telefone.replace(/\D/g,'');for(const a of document.querySelectorAll('[data-tel]')){a.textContent=C.telefone;a.href='tel:+351'+d.replace(/^351/,'')}}
+  if(C.email)for(const a of document.querySelectorAll('[data-email]')){a.textContent=C.email;a.href='mailto:'+C.email}
+  if(C.facebook&&/^https:\/\//.test(C.facebook))for(const a of document.querySelectorAll('[data-fb]'))a.href=C.facebook;
+};
+const renderAvisos=list=>{
+  const el=document.getElementById('aviso');
+  const t=new Date(),td=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  const act=list.filter(a=>a.inicio<=td&&(!a.fim||a.fim>=td));
+  el.hidden=!act.length;
+  el.innerHTML=act.map(a=>`<p>${esc(loc(a,'texto'))}</p>`).join('');
+};
+
+// textos PT por omissão, lidos do próprio HTML
+const CDEF={pt:{},en:CDEF_T.en,es:CDEF_T.es};
+for(const el of document.querySelectorAll('[data-c]'))if(!(el.dataset.c in CDEF.pt))CDEF.pt[el.dataset.c]=el.textContent;
+for(const el of document.querySelectorAll('[data-cp]'))CDEF.pt[el.dataset.cp]=[...el.querySelectorAll('p')].map(p=>p.textContent.trim()).join('\n\n');
+for(const el of document.querySelectorAll('[data-i]'))el._pt=el.innerHTML;
+for(const el of document.querySelectorAll('[data-i-ph]'))el._pt=el.placeholder;
+let DBC=null,AV=[];
+const buildC=()=>{const C={...CDEF.pt,...(CDEF[LANG]||{})};if(DBC)for(const r of DBC){const v=(LANG!=='pt'&&r['valor_'+LANG])||r.valor;if(v)C[r.chave]=v}return C};
+const setLang=l=>{
+  LANG=LANGS.includes(l)?l:'pt';
+  try{localStorage.setItem('lang',LANG)}catch(e){}
+  document.documentElement.lang=LANG==='pt'?'pt-PT':LANG;
+  for(const el of document.querySelectorAll('[data-i]'))el.innerHTML=LANG==='pt'?el._pt:(T[LANG][el.dataset.i]??el._pt);
+  for(const el of document.querySelectorAll('[data-i-ph]'))el.placeholder=LANG==='pt'?el._pt:(T[LANG][el.dataset.iPh]??el._pt);
+  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-current',b.dataset.lang===LANG);
+  document.getElementById('langCur').textContent=LANG.toUpperCase();
+  applyTexts(buildC());renderServ();renderArts();renderHours();renderAvisos(AV);
+};
+// menu compacto (☰) quando o menu completo não cabe numa linha, seja qual for o idioma ou o tipo de letra
+const hdr=document.querySelector('header'),brandEl=document.querySelector('.brand'),langsEl=document.querySelector('.langs');
+const fitHeader=()=>{
+  hdr.classList.remove('compact');
+  const navEl=document.getElementById('nav');
+  const top=brandEl.getBoundingClientRect().top;
+  const caber=Math.abs(navEl.getBoundingClientRect().top-top)<20&&Math.abs(langsEl.getBoundingClientRect().top-top)<20&&navEl.scrollWidth<=navEl.clientWidth+1;
+  hdr.classList.toggle('compact',!caber||innerWidth<700);
+};
+addEventListener('resize',fitHeader);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeader);
+const langBtn=document.getElementById('langBtn'),langMenu=document.getElementById('langMenu');
+const langOpen=o=>{langMenu.hidden=!o;langBtn.setAttribute('aria-expanded',o)};
+langBtn.addEventListener('click',()=>{langOpen(langMenu.hidden);if(!langMenu.hidden)langMenu.querySelector('[aria-current=true]').focus()});
+langMenu.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang);langOpen(false);langBtn.focus();fitHeader()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.langs'))langOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!langMenu.hidden){langOpen(false);langBtn.focus()}});
+setLang(LANG);fitHeader();
+
+// base de dados
+const sb=(window.supabase&&window.SB_CONFIG)?window.supabase.createClient(window.SB_CONFIG.url,window.SB_CONFIG.key,{auth:{persistSession:false}}):null;
+const toMin=t=>{if(!t)return null;const[h,m]=t.split(':').map(Number);return h*60+m};
+if(sb){
+  Promise.all([
+    sb.from('conteudos').select('chave,valor,valor_en,valor_es'),
+    sb.from('horarios').select('*'),
+    sb.from('servicos').select('slug,nome,descricao,preparacao,nome_en,descricao_en,preparacao_en,nome_es,descricao_es,preparacao_es,icone,destaque,ordem').eq('ativo',true).order('ordem'),
+    sb.from('publicacoes').select('titulo,resumo,corpo,titulo_en,resumo_en,corpo_en,titulo_es,resumo_es,corpo_es,publicado_em').eq('publicado',true).order('publicado_em',{ascending:false}),
+    sb.from('avisos').select('texto,texto_en,texto_es,inicio,fim').eq('ativo',true)
+  ]).then(([c,h,sv,pb,av])=>{
+    if(c.data){DBC=c.data;applyTexts(buildC())}
+    if(h.data&&h.data.length){const N={0:[],1:[],2:[],3:[],4:[],5:[],6:[]};for(const r of h.data){if(r.fechado)continue;const a=[];if(r.abre1)a.push([toMin(r.abre1),toMin(r.fecha1)]);if(r.abre2)a.push([toMin(r.abre2),toMin(r.fecha2)]);N[r.dia]=a}H=N;renderHours()}
+    if(sv.data&&sv.data.length){SERV=sv.data;renderServ()}
+    if(pb.data&&pb.data.length){ARTS=pb.data;renderArts()}
+    if(av.data){AV=av.data;renderAvisos(AV)}
+  }).catch(()=>{});
 }
 
 // formulário
 const f=document.getElementById('f'),err=document.getElementById('err');
 const setTipo=v=>{document.getElementById('t-'+v).checked=true;document.getElementById('boxServ').hidden=v!=='servico';document.getElementById('boxRes').hidden=v!=='reserva';};
-f.addEventListener('change',e=>{if(e.target.name==='tipo')setTipo(e.target.value)});
+f.addEventListener('change',e=>{if(e.target.name==='tipo')setTipo(e.target.value);if(e.target.id==='receita')document.getElementById('boxReceita').hidden=!e.target.checked});
 const pad=n=>String(n).padStart(2,'0');
 const dIn=document.getElementById('data');
 dIn.min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   const tipo=f.tipo.value;
-  if(tipo==='reserva'&&!v('produtos')){err.textContent='Indique os medicamentos ou produtos que quer reservar.';return}
-  if(!v('nome')){err.textContent='Indique o seu nome.';return}
-  if(!/^(\+?351)?[29]\d{8}$/.test(v('tel').replace(/[\s-]/g,''))){err.textContent='Indique um número de telefone português válido.';return}
-  if(v('data')){const [y,m,d]=v('data').split('-').map(Number);if(new Date(y,m-1,d).getDay()===0){err.textContent='Ao domingo a farmácia está encerrada. Escolha outro dia.';return}}
-  if(!document.getElementById('rgpd').checked){err.textContent='Precisamos da sua autorização para usar os dados.';return}
+  if(tipo==='reserva'&&!v('produtos')){err.textContent=t_('e_prod');return}
+  const comReceita=tipo==='reserva'&&document.getElementById('receita').checked;
+  const dig=id=>v(id).replace(/\D/g,'');
+  if(comReceita){
+    if(dig('rNum').length!==19){err.textContent=t_('e_rnum');return}
+    if(dig('rAcesso').length!==6){err.textContent=t_('e_racc');return}
+    if(dig('rOpcao')&&dig('rOpcao').length!==4){err.textContent=t_('e_ropc');return}
+  }
+  if(v('nome').length<2){err.textContent=t_('e_nome');return}
+  if(v('apelido').length<2){err.textContent=t_('e_apel');return}
+  const tel=v('tel').replace(/[\s-]/g,'');
+  if(!tel){err.textContent=t_('e_tel0');return}
+  if(!/^(\+?351)?9\d{8}$/.test(tel)&&!/^\+(?!351)\d{9,15}$/.test(tel)){err.textContent=t_('e_tel');return}
+  if(v('email')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){err.textContent=t_('e_mail');return}
+  if(v('data')){const [y,m,d]=v('data').split('-').map(Number);if(!(H[new Date(y,m-1,d).getDay()]||[]).length){err.textContent=t_('e_dia');return}}
+  if(!document.getElementById('rgpd').checked){err.textContent=t_('e_rgpd');return}
   err.textContent='';
+  const btn=f.querySelector('button[type=submit]');
+  let enviado=false;
+  if(sb){
+    btn.disabled=true;btn.textContent=t_('sending');
+    const {error}=await sb.from('pedidos').insert({
+      tipo,servico_slug:tipo==='servico'?v('servico'):null,produtos:tipo==='reserva'?v('produtos'):null,
+      tem_receita:comReceita,receita_numero:comReceita?dig('rNum'):null,receita_acesso:comReceita?dig('rAcesso'):null,receita_opcao:comReceita&&dig('rOpcao')?dig('rOpcao'):null,
+      data_preferida:v('data')||null,periodo:v('periodo'),nome:v('nome'),apelido:v('apelido'),email:v('email')||null,telefone:tel,observacoes:v('obs')||null,consentimento:true
+    });
+    btn.disabled=false;btn.textContent=t_('send');
+    if(error){err.textContent=t_('e_send');return}
+    enviado=true;
+  }
+  const nomeOk=v('nome'),telOk=v('tel');
   const box=document.getElementById('formBox');
-  const what=tipo==='servico'?document.getElementById('servico').selectedOptions[0].textContent:'reserva de medicamentos';
-  box.innerHTML='<div class="ok"><h3>Pedido registado</h3><p></p><p class="note">Nesta versão de teste o pedido não é enviado à farmácia.</p><button class="btn sec" type="button" id="again" style="color:var(--gd)">Fazer outro pedido</button></div>';
-  box.querySelector('p').textContent=`Obrigado, ${v('nome')}. Recebemos o seu pedido de ${what.toLowerCase()} e vamos contactá-lo pelo ${v('tel')} para confirmar.`;
-  box.querySelector('#again').addEventListener('click',()=>{box.innerHTML='';box.appendChild(f);f.reset();setTipo('servico')});
+  const what=tipo==='servico'?document.getElementById('servico').selectedOptions[0].textContent:t_('reserva');
+  box.innerHTML=`<div class="ok"><h3>${t_('ok_h')}</h3><p></p><p class="note"></p><button class="btn sec" type="button" id="again" style="color:var(--gd)">${t_('again')}</button></div>`;
+  box.querySelector('p').textContent=t_('ok')(nomeOk,LANG==='en'?what:what.toLowerCase(),telOk);
+  box.querySelector('.note').textContent=enviado?'':t_('preview');
+  box.querySelector('#again').addEventListener('click',()=>{box.innerHTML='';box.appendChild(f);f.reset();setTipo('servico');document.getElementById('boxReceita').hidden=true});
 });
 
 // mapa: só incorporado fora da pré-visualização (o visualizador bloqueia iframes externos)
 {
   const mp=document.getElementById('map');
-  if(/vercel\.app$|^localhost$|^$/.test(location.hostname)){
-    const f=document.createElement('iframe');f.title='Mapa: Farmácia Tiago Protótipo';f.src=mp.dataset.src;f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;
+  if(/github\.io$|vercel\.app$|^localhost$|^$/.test(location.hostname)){
+    const f=document.createElement('iframe');f.title='Mapa: Farmácia Tiago Protótipo, Rua do Exemplo 100, Porto';f.src=mp.dataset.src;f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;
     mp.replaceChildren(f);
   }
 }
 // navegação por hash
-const PAGES=['inicio','servicos','marcacoes','saude','farmacia','contactos'];
+const PAGES=['inicio','servicos','marcacoes','saude','farmacia','contactos','privacidade'];
 const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 document.addEventListener('click',e=>{
