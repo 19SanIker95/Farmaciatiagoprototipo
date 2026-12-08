@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmácia Tiago Protótipo</title>
+<meta name="claude:search" content="Protótipo de site para uma farmácia de bairro fictícia, com páginas de início, serviços, marcações e reservas, saúde e prevenção, a farmácia e contactos. Mostra se a farmácia está aberta agora, os serviços de saúde e um formulário para marcar serviços ou reservar medicamentos. Visual sóbrio verde e branco, com o símbolo da farmácia e um cartão com o horário do dia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, sober: a trusted neighbourhood pharmacy, clear for older readers
+   IDEA the pharmacy's door sign: the G mark, today's hours, open or closed
+   PICTURE the "Hoje na farmácia" card with live status, set on the green band with the G mark cropped behind
+   COLOUR white ground, pharmacy green #016545 dominant, lime cross #6BB731 for actions, sun #F2B632 only for the test notice
+   TYPE Manrope 700 display + Inter text
+   LAYOUT laptop: title and actions left, today card right; phone: title, card, buttons */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0c1713);--ink:light-dark(#14201b,#e8f0ec);--mute:light-dark(#4d5d56,#a9bcb3);--g:#016545;--gd:light-dark(#016545,#4fbf86);--l:#6BB731;--sun:#F2B632;--soft:light-dark(#eef6ef,#13241d);--line:light-dark(#d5e4da,#24392f);--card:light-dark(#ffffff,#112019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3vw,36px);font-weight:700;color:var(--gd)}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--gd)}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.test{background:var(--sun);color:#2a1f00;font-size:14px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 20px Manrope,sans-serif;letter-spacing:-.02em}
+.brand svg{width:40px;height:40px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:16px}
+nav a:hover{background:var(--soft)}
+nav a[aria-current]{background:var(--g);color:#fff}
+.menu{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.pri{background:var(--l);color:#0b2a14}
+.btn.pri:hover{background:#7fcb4d}
+.btn.sec{border-color:currentColor;color:inherit;background:transparent}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.menu:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#cfe6d4 0%,#dcedde 55%,#c8e1cd 100%);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M25 20h6v5h5v6h-5v5h-6v-5h-5v-6h5z' fill='%23016545' fill-opacity='.08'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 30%,#000 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .wrap{position:relative;z-index:1}
+.mark{position:absolute;right:-8%;top:50%;transform:translateY(-50%);height:150%;width:auto;opacity:.06;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:var(--mute);font-size:18px}
+.hero h1{color:var(--ink)}
+.hero .btn.sec{color:var(--gd)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.today{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,30px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(1,101,69,.45)}
+.today h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:10px}
+.status{display:flex;align-items:center;gap:12px;font:700 clamp(22px,2.6vw,28px)/1.2 Manrope,sans-serif;letter-spacing:-.02em;margin-bottom:16px}
+.today dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 18px;font-size:16px}
+.today dt{color:var(--mute)}
+.today dd{margin:0;font-weight:500}
+.today .btn{width:100%}
+.kicker{color:var(--gd);font-weight:600;margin-bottom:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--l);box-shadow:0 0 0 4px rgba(107,183,49,.3)}
+.dot.off{background:#e46b5a;box-shadow:0 0 0 4px rgba(228,107,90,.3)}
+.dot{flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.tile{display:flex;gap:16px;align-items:flex-start;padding:22px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line)}
+.tile:last-child{border-right:0}
+.tile:hover{background:var(--soft)}
+.tile svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--gd);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font:700 18px Manrope,sans-serif;margin-bottom:2px}
+.tile span{color:var(--mute);font-size:15px}
+.lift{margin-top:-36px;position:relative;z-index:2}
+.strip{background:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:20px}
+.fact b{display:block;font:800 19px Manrope,sans-serif;color:var(--gd)}
+.fact span{color:var(--mute);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18em),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.card p{font-size:16px;color:var(--mute);flex:1}
+.ic{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:26px;height:26px}
+.ic svg *{fill:none!important;stroke:var(--gd)!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prep{font-size:14px;color:var(--gd);font-weight:600;margin-bottom:12px}
+.card .btn{align-self:flex-start;min-height:44px;font-size:15px;padding:0 16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:700;color:var(--gd)}
+.panel{background:var(--soft);border-radius:16px;padding:clamp(20px,3vw,32px)}
+form{display:grid;gap:16px;max-width:640px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{margin:0;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;min-height:48px;cursor:pointer;font-weight:500;background:var(--card)}
+.seg input{width:20px;min-height:0;height:20px;accent-color:var(--g)}
+.seg label:has(input:checked){border-color:var(--g);background:var(--soft)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.chk input{width:20px;height:20px;min-height:0;margin-top:3px;flex:none;accent-color:var(--g)}
+.err{color:#c0392b;font-size:14px;min-height:1em}
+.ok{border-left:5px solid var(--l);background:var(--soft);padding:20px;border-radius:12px}
+.art{border-top:1px solid var(--line);padding-block:20px}
+.art summary{cursor:pointer;font:700 21px Manrope,sans-serif;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+.art summary::after{content:"+";font-size:28px;color:var(--gd)}
+.art[open] summary::after{content:"–"}
+.art ul{padding-left:1.2em;max-width:66ch}
+.art li{margin-bottom:6px}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--soft)}
+.map iframe{display:block;width:100%;height:100%;border:0}
+.mapfb{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+.mapfb svg{width:40px;height:40px;fill:none;stroke:var(--gd);stroke-width:1.8}
+.mapfb b{font:700 20px Manrope,sans-serif}
+.mapfb .note{max-width:34ch}
+.useful{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:12px;margin-top:20px}
+.useful div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.useful b{display:block;font:800 22px Manrope,sans-serif;white-space:nowrap}
+footer{background:#06291c;color:#cfe3d7;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:24px}
+footer b{color:#fff;display:block;margin-bottom:6px;font-family:Manrope,sans-serif}
+footer a{color:#bfe5a3}
+.page{display:none}.page.on{display:block}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:860px){nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}nav a{font-size:17px;padding:12px}.menu{display:inline-flex;align-items:center}.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.tile{border-right:0;border-bottom:1px solid var(--line)}.tile:last-child{border-bottom:0}.mark{height:90%;top:30%}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 100%}.brand span{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="test">Protótipo com dados fictícios. A morada, os contactos e os pedidos feitos aqui não são reais.</div>
+<header>
+  <div class="bar">
+    <a class="brand" href="#inicio" aria-label="Farmácia Tiago Protótipo, início">
+      <svg viewBox="100 78 610 630" aria-hidden="true"><use href="#logo"/></svg>
+      <span>Farmácia Tiago Protótipo</span>
+    </a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#marcacoes">Marcações e reservas</a>
+      <a href="#saude">Saúde e prevenção</a>
+      <a href="#farmacia">A farmácia</a>
+      <a href="#contactos">Contactos</a>
+    </nav>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="logo">
+      <rect x="100" y="78" width="610" height="630" rx="40" fill="#fff"/>
+      <rect x="108" y="85" width="592" height="615" rx="130" fill="#016545"/>
+      <rect x="356" y="210" width="98" height="366" rx="46" fill="#6BB731"/>
+      <rect x="222" y="344" width="366" height="98" rx="46" fill="#6BB731"/>
+    </g>
+  </defs>
+</svg>
+
+<main>
+<!-- INÍCIO -->
+<section class="page" id="p-inicio">
+  <div class="hero band">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Centro do Porto</div>
+        <h1>Mais do que medicamentos, cuidamos de si</h1>
+        <p>Aconselhamento próximo, serviços de saúde e os seus medicamentos prontos a levantar. Estamos na Rua do Exemplo, ao lado do mercado.</p>
+        <div class="acts">
+          <a class="btn pri" href="#marcacoes" data-tipo="servico">Marcar um serviço</a>
+          <a class="btn sec" href="#marcacoes" data-tipo="reserva">Reservar medicamento</a>
+        </div>
+      </div>
+      <aside class="today" aria-label="Hoje na farmácia">
+        <h2>Hoje na farmácia</h2>
+        <div class="status" id="status"><span class="dot"></span><span>A verificar horário…</span></div>
+        <dl>
+          <dt>Horário</dt><dd id="todayHours"></dd>
+          <dt>Morada</dt><dd>Rua do Exemplo, 100<br>4000-000 Porto</dd>
+          <dt>Telefone</dt><dd><a href="tel:+351220000000">220 000 000</a></dd>
+        </dl>
+        <a class="btn sec" style="color:var(--gd)" href="https://www.farmaciasdeservico.net/localidade/porto/porto">Farmácias de serviço no Porto</a>
+      </aside>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>Serviços mais procurados</h2>
+      <p><a href="#servicos">Ver todos os 8 serviços</a></p>
+      <div class="grid" id="topServ"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="page" id="p-servicos">
+  <div class="band">
+    <div class="wrap">
+      <h1>Serviços</h1>
+      <p>Faça aqui medições rápidas, vacinas e consultas, sem sair do bairro. Para alguns serviços é preciso marcação ou jejum; indicamos sempre como se preparar.</p>
+      <div class="grid" id="allServ" style="margin-top:28px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAÇÕES -->
+<section class="page" id="p-marcacoes">
+  <div class="band">
+    <div class="wrap two">
+      <div>
+        <h1>Marcações e reservas</h1>
+        <p>Diga-nos o que precisa e nós confirmamos por telefone ou email. As reservas de medicamentos ficam prontas a levantar na farmácia; se precisar de receita, traga-a consigo ou indique o código da receita eletrónica.</p>
+        <div id="formBox">
+        <form id="f" novalidate>
+          <div>
+            <label>O que pretende?</label>
+            <div class="seg">
+              <label><input type="radio" name="tipo" id="t-servico" value="servico" checked> Marcar um serviço</label>
+              <label><input type="radio" name="tipo" id="t-reserva" value="reserva"> Reservar medicamento</label>
+            </div>
+          </div>
+          <div id="boxServ">
+            <label for="servico">Serviço</label>
+            <select id="servico"></select>
+          </div>
+          <div id="boxRes" hidden>
+            <label for="produtos">Medicamentos ou produtos</label>
+            <textarea id="produtos" placeholder="Ex.: Ben-u-ron 1 g, 1 caixa"></textarea>
+            <label class="chk" style="margin-top:10px"><input type="checkbox" id="receita"> Tenho receita médica (traga-a ou indique o código nas observações)</label>
+          </div>
+          <div class="row2">
+            <div><label for="data">Dia preferido</label><input type="date" id="data"></div>
+            <div><label for="periodo">Período</label><select id="periodo"><option>Manhã</option><option>Tarde</option><option>Qualquer hora</option></select></div>
+          </div>
+          <div class="row2">
+            <div><label for="nome">Nome</label><input id="nome" autocomplete="name"></div>
+            <div><label for="tel">Telemóvel</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9xx xxx xxx"></div>
+          </div>
+          <div><label for="obs">Observações</label><textarea id="obs"></textarea></div>
+          <label class="chk"><input type="checkbox" id="rgpd"> Aceito que a Farmácia Tiago Protótipo use estes dados apenas para responder a este pedido.</label>
+          <div class="err" id="err" role="alert"></div>
+          <button class="btn pri" type="submit">Enviar pedido</button>
+        </form>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Como funciona</h3>
+        <ol style="padding-left:1.2em;margin:0 0 1em">
+          <li>Envia o pedido com o dia que prefere.</li>
+          <li>Ligamos ou enviamos mensagem a confirmar a hora, normalmente no mesmo dia útil.</li>
+          <li>Vem à farmácia à hora marcada, ou levanta a sua reserva.</li>
+        </ol>
+        <h3>Prefere ligar?</h3>
+        <p><a href="tel:+351220000000">220 000 000</a> (chamada para a rede fixa nacional)</p>
+        <h3>Horário</h3>
+        <table class="hours" id="hoursSmall"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAÚDE -->
+<section class="page" id="p-saude">
+  <div class="band">
+    <div class="wrap" style="max-width:860px">
+      <h1>Saúde e prevenção</h1>
+      <p>Conselhos práticos da nossa equipa para prevenir e controlar as doenças mais comuns. Esta informação não substitui o aconselhamento do seu médico ou farmacêutico.</p>
+      <div id="arts" style="margin-top:24px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- A FARMÁCIA -->
+<section class="page" id="p-farmacia">
+  <div class="band">
+    <div class="wrap two">
+      <div>
+        <h1>A farmácia</h1>
+        <p>A Farmácia Tiago Protótipo é uma farmácia de bairro fictícia, criada para mostrar como pode ser o site de uma farmácia moderna: próxima, clara e fácil de usar no telemóvel.</p>
+        <p>Aqui entra a história da farmácia, a equipa, a rede a que pertence e as parcerias com vantagens para os utentes.</p>
+        <p><b>Direção técnica:</b> a indicar</p>
+      </div>
+      <div class="panel" style="display:grid;place-items:center;gap:16px;text-align:center">
+        <svg viewBox="100 78 610 630" style="width:min(220px,60%)" role="img" aria-label="Logótipo da Farmácia Tiago Protótipo"><use href="#logo"/></svg>
+        <p class="note" style="margin:0">Logótipo provisório do protótipo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTOS -->
+<section class="page" id="p-contactos">
+  <div class="band">
+    <div class="wrap two">
+      <div>
+        <h1>Contactos e horário</h1>
+        <p>Estamos na Rua do Exemplo, 100, ao lado do mercado. Ligue-nos, escreva-nos ou passe por cá.</p>
+        <p><b>Morada:</b> Rua do Exemplo, 100, 4000-000 Porto<br>
+        <b>Telefone:</b> <a href="tel:+351220000000">220 000 000</a><br>
+        <b>Email:</b> <a href="mailto:geral@exemplo.pt">geral@exemplo.pt</a></p>
+        <table class="hours" id="hoursBig"></table>
+        <p class="note" style="margin-top:10px">Encerrada ao domingo e feriados. Fora de horas, veja as <a href="https://www.farmaciasdeservico.net/localidade/porto/porto">farmácias de serviço no Porto</a>.</p>
+        <h3 style="margin-top:28px">Contactos úteis</h3>
+        <div class="useful">
+          <div><b>112</b>Emergência (INEM)</div>
+          <div><b>808 24 24 24</b>SNS 24</div>
+          <div><b>800 250 250</b>Centro de Informação Antivenenos</div>
+        </div>
+      </div>
+      <div>
+        <div class="map" id="map" data-src="https://maps.google.com/maps?q=Porto&z=15&hl=pt-PT&output=embed">
+          <div class="mapfb">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <b>Rua do Exemplo, 100</b>
+            <span>4000-000 Porto, ao lado do mercado</span>
+            <a class="btn sec" style="color:var(--gd)" href="https://www.google.com/maps/search/?api=1&query=Porto">Ver no Google Maps</a>
+            <span class="note">Nesta pré-visualização o mapa interativo não carrega. No site publicado aparece aqui o Google Maps com a localização exata.</span>
+          </div>
+        </div>
+        <a class="btn pri" style="margin-top:16px" href="https://www.google.com/maps/dir/?api=1&destination=Porto">Obter direções</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>Farmácia Tiago Protótipo</b>Rua do Exemplo, 100<br>4000-000 Porto<br>220 000 000</div>
+    <div><b>Horário</b>Seg a sex 08h30–20h30<br>Sábado 09h00–13h00, 14h30–19h00<br>Domingo encerrada</div>
+    <div><b>Siga-nos</b>Redes sociais a indicar<br>Direção técnica: a indicar</div>
+    <div><b>Informação legal</b>Política de privacidade (a redigir)<br><a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a><br>Dados fictícios para demonstração</div>
+  </div>
+</footer>
+
+<script>
+{
+const ICON={
+  gota:'<path d="M14 3C10 9 7 12.5 7 16a7 7 0 0 0 14 0c0-3.5-3-7-7-13z" fill="#6BB731"/>',
+  cor:'<path d="M14 24s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" fill="#6BB731"/><path d="M6 14h5l2-3 3 6 2-3h4" stroke="#016545" stroke-width="2" fill="none"/>',
+  tubo:'<rect x="10" y="3" width="8" height="22" rx="4" fill="none" stroke="#016545" stroke-width="2"/><rect x="11" y="14" width="6" height="10" rx="3" fill="#6BB731"/>',
+  seringa:'<path d="M6 22l12-12 3 3-12 12H6z" fill="#6BB731"/><path d="M17 7l4 4M19 5l4 4M4 24l2-2" stroke="#016545" stroke-width="2"/>',
+  caixa:'<rect x="4" y="7" width="20" height="16" rx="2" fill="none" stroke="#016545" stroke-width="2"/><path d="M4 12h20M11 7v16M17 7v16" stroke="#016545" stroke-width="1.5"/><circle cx="7.5" cy="17" r="1.6" fill="#6BB731"/><circle cx="14" cy="17" r="1.6" fill="#6BB731"/><circle cx="20.5" cy="17" r="1.6" fill="#6BB731"/>',
+  maca:'<path d="M14 9c-3-2-8-1-8 5s4 10 6 10c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 6-4 6-10s-5-7-8-5z" fill="#6BB731"/><path d="M14 9c0-3 1-5 3-6" stroke="#016545" stroke-width="2" fill="none"/>',
+  pe:'<path d="M9 25c-3 0-4-3-3-7l2-8c1-4 6-4 7 0l1 7c1 5-3 8-7 8z" fill="#6BB731"/><circle cx="16" cy="5" r="2" fill="#016545"/><circle cx="20" cy="7" r="1.7" fill="#016545"/><circle cx="22.5" cy="10.5" r="1.4" fill="#016545"/>',
+  olho:'<path d="M3 14s4-7 11-7 11 7 11 7-4 7-11 7S3 14 3 14z" fill="none" stroke="#016545" stroke-width="2"/><circle cx="14" cy="14" r="4" fill="#6BB731"/>'
+};
+const SERV=[
+  {id:'glicemia',n:'Medição da glicemia',i:'gota',top:1,p:'Controle os seus valores de açúcar no sangue. Manter a glicemia dentro dos valores recomendados reduz o risco de complicações da diabetes.',prep:'Sem marcação'},
+  {id:'colesterol',n:'Colesterol total',i:'cor',top:1,p:'Medição rápida, de preferência de manhã. Em conjunto com a tensão arterial e a glicemia, ajuda a conhecer o seu risco cardiovascular.',prep:'Jejum de 12 h se quiser comparar com análises'},
+  {id:'trigliceridos',n:'Triglicéridos',i:'tubo',p:'Os triglicéridos são a forma como a gordura se armazena no organismo. Um valor alto aumenta o risco cardiovascular.',prep:'Em jejum e sem álcool nas 24 h anteriores'},
+  {id:'vacinas',n:'Vacinas e injetáveis',i:'seringa',top:1,p:'Administração de injetáveis e de vacinas não incluídas no Plano Nacional de Vacinação.',prep:'Traga a prescrição, se tiver'},
+  {id:'medicacao',n:'Preparação semanal da medicação',i:'caixa',p:'Organizamos a medicação da semana por dia e hora. Ideal para quem toma vários medicamentos e para familiares e cuidadores.',prep:'Combinamos a entrega semanal consigo'},
+  {id:'nutricao',n:'Nutrição',i:'maca',p:'Consultas para cuidar da alimentação e do peso, com foco na sua saúde e não só na balança.',prep:'Com marcação'},
+  {id:'podologia',n:'Podologia',i:'pe',p:'Avaliação do pé, tratamentos e conselhos sobre o corte das unhas, os cremes e o calçado mais indicado para si.',prep:'Com marcação'},
+  {id:'optometria',n:'Optometria e contactologia',i:'olho',p:'Rastreio visual gratuito, feito por optometristas licenciados e especializados nos cuidados da visão.',prep:'Gratuito, com marcação'}
+];
+const card=s=>`<article class="card"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${ICON[s.i]}</svg></div><h3>${s.n}</h3><div class="prep">${s.prep}</div><p>${s.p}</p><a class="btn sec" style="color:var(--gd)" href="#marcacoes" data-serv="${s.id}">Marcar</a></article>`;
+document.getElementById('allServ').innerHTML=SERV.map(card).join('');
+document.getElementById('topServ').innerHTML=SERV.filter(s=>s.top).map(card).join('');
+document.getElementById('servico').innerHTML=SERV.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');
+
+const ARTS=[
+  {t:'Hipertensão arterial',p:'A tensão alta raramente dá sintomas, mas aumenta o risco de AVC, enfarte e doença renal. Medir com regularidade é a melhor forma de a detetar.',l:['Considera-se tensão alta quando os valores medidos em repouso ficam, de forma repetida, em 140/90 mmHg ou mais.','Reduza o sal: prefira ervas aromáticas e evite enchidos, sopas instantâneas e aperitivos salgados.','Caminhe 30 minutos na maioria dos dias e mantenha um peso saudável.','Se toma medicação, não a suspenda por iniciativa própria, mesmo quando os valores estão bons.']},
+  {t:'Risco cardiovascular',p:'O risco de doença do coração resulta da soma de vários fatores: tensão arterial, colesterol, glicemia, tabaco, peso, idade e história familiar.',l:['Conhecer os seus valores é o primeiro passo: fazemos as medições na farmácia em poucos minutos.','Deixar de fumar é a mudança com maior impacto no risco.','Uma alimentação de tipo mediterrânico, com legumes, fruta, leguminosas, peixe e azeite, protege o coração.','Leve os resultados ao seu médico de família para avaliar o risco global.']},
+  {t:'Doenças osteoarticulares',p:'Artroses, osteoporose e dores nas costas afetam a mobilidade e a qualidade de vida, sobretudo com a idade.',l:['O exercício regular e adaptado, como caminhar, nadar ou fazer hidroginástica, mantém as articulações e os músculos ativos.','Cálcio e vitamina D são importantes para os ossos; fale connosco antes de iniciar suplementos.','Evite quedas em casa: boa iluminação, tapetes fixos e calçado fechado.','Dor persistente, inchaço ou rigidez de manhã devem ser avaliados pelo médico.']},
+  {t:'Saúde da mulher',p:'Em cada fase da vida há cuidados próprios, da contraceção à gravidez e à menopausa.',l:['Faça os rastreios recomendados: cancro do colo do útero e cancro da mama, conforme a idade.','Na gravidez ou a amamentar, confirme sempre connosco antes de tomar qualquer medicamento ou suplemento.','Na menopausa, afrontamentos, alterações do sono e saúde óssea merecem acompanhamento.','Tire as suas dúvidas sobre contraceção de emergência ao balcão, com total discrição.']},
+  {t:'Depressão',p:'A depressão é uma doença comum e tratável. Tristeza persistente, perda de interesse, alterações do sono e cansaço durante mais de duas semanas merecem atenção.',l:['Fale com alguém de confiança e procure o seu médico de família.','Os antidepressivos demoram algumas semanas a fazer efeito: não desista nem pare o tratamento sem falar com o médico.','Rotinas de sono, atividade física e contacto com outras pessoas ajudam na recuperação.','Para apoio psicológico pode ligar para o SNS 24 (808 24 24 24). Em situação de crise, ligue 112.']}
+];
+document.getElementById('arts').innerHTML=ARTS.map((a,i)=>`<details class="art"${i?'':' open'}><summary>${a.t}</summary><p>${a.p}</p><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+
+// horário: [dia 0=domingo] -> intervalos em minutos
+const H={1:[[510,1230]],2:[[510,1230]],3:[[510,1230]],4:[[510,1230]],5:[[510,1230]],6:[[540,780],[870,1140]],0:[]};
+const DN=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+'h'+String(m%60).padStart(2,'0');
+const txt=d=>H[d].length?H[d].map(r=>hm(r[0])+'–'+hm(r[1])).join(', '):'Encerrada';
+const now=new Date(),today=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+const rows=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===today?'today':''}"><td>${DN[d]}${d===today?' (hoje)':''}</td><td>${txt(d)}</td></tr>`).join('');
+document.getElementById('hoursBig').innerHTML=rows;
+document.getElementById('hoursSmall').innerHTML=rows;
+{
+  const open=H[today].find(r=>mins>=r[0]&&mins<r[1]);
+  let msg;
+  if(open){msg='Aberto, fecha às '+hm(open[1]);}
+  else{
+    const later=H[today].find(r=>r[0]>mins);
+    if(later)msg='Fechado, abre às '+hm(later[0]);
+    else{let d=today,k=0;do{d=(d+1)%7;k++}while(!H[d].length&&k<7);msg='Fechado, abre '+(k===1?'amanhã':DN[d].toLowerCase())+' às '+hm(H[d][0][0]);}
+  }
+  document.getElementById('todayHours').textContent=txt(today);
+  const s=document.getElementById('status');
+  s.innerHTML=`<span class="dot${open?'':' off'}"></span><span></span>`;
+  s.lastChild.textContent=msg;
+}
+
+// formulário
+const f=document.getElementById('f'),err=document.getElementById('err');
+const setTipo=v=>{document.getElementById('t-'+v).checked=true;document.getElementById('boxServ').hidden=v!=='servico';document.getElementById('boxRes').hidden=v!=='reserva';};
+f.addEventListener('change',e=>{if(e.target.name==='tipo')setTipo(e.target.value)});
+const pad=n=>String(n).padStart(2,'0');
+const dIn=document.getElementById('data');
+dIn.min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const tipo=f.tipo.value;
+  if(tipo==='reserva'&&!v('produtos')){err.textContent='Indique os medicamentos ou produtos que quer reservar.';return}
+  if(!v('nome')){err.textContent='Indique o seu nome.';return}
+  if(!/^(\+?351)?[29]\d{8}$/.test(v('tel').replace(/[\s-]/g,''))){err.textContent='Indique um número de telefone português válido.';return}
+  if(v('data')){const [y,m,d]=v('data').split('-').map(Number);if(new Date(y,m-1,d).getDay()===0){err.textContent='Ao domingo a farmácia está encerrada. Escolha outro dia.';return}}
+  if(!document.getElementById('rgpd').checked){err.textContent='Precisamos da sua autorização para usar os dados.';return}
+  err.textContent='';
+  const box=document.getElementById('formBox');
+  const what=tipo==='servico'?document.getElementById('servico').selectedOptions[0].textContent:'reserva de medicamentos';
+  box.innerHTML='<div class="ok"><h3>Pedido registado</h3><p></p><p class="note">Nesta versão de teste o pedido não é enviado à farmácia.</p><button class="btn sec" type="button" id="again" style="color:var(--gd)">Fazer outro pedido</button></div>';
+  box.querySelector('p').textContent=`Obrigado, ${v('nome')}. Recebemos o seu pedido de ${what.toLowerCase()} e vamos contactá-lo pelo ${v('tel')} para confirmar.`;
+  box.querySelector('#again').addEventListener('click',()=>{box.innerHTML='';box.appendChild(f);f.reset();setTipo('servico')});
+});
+
+// mapa: só incorporado fora da pré-visualização (o visualizador bloqueia iframes externos)
+{
+  const mp=document.getElementById('map');
+  if(/vercel\.app$|^localhost$|^$/.test(location.hostname)){
+    const f=document.createElement('iframe');f.title='Mapa: Farmácia Tiago Protótipo';f.src=mp.dataset.src;f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;
+    mp.replaceChildren(f);
+  }
+}
+// navegação por hash
+const PAGES=['inicio','servicos','marcacoes','saude','farmacia','contactos'];
+const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-serv],a[data-tipo]');
+  if(a){if(a.dataset.serv){setTipo('servico');document.getElementById('servico').value=a.dataset.serv}else setTipo(a.dataset.tipo)}
+});
+const show=()=>{
+  const h=location.hash.slice(1);const p=PAGES.includes(h)?h:'inicio';
+  for(const id of PAGES)document.getElementById('p-'+id).classList.toggle('on',id===p);
+  for(const a of nav.querySelectorAll('a')){if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  nav.classList.remove('open');mb.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
