@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gestão do site · Farmácia Tiago Protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#016545;--g2:#0b7a55;--lime:#6BB731;--y:#F2B632;--ink:#16231d;--mut:#5d6b64;--line:#dfe7e2;--bg:#f5f8f6;--red:#b3261e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0 0 .4em}
+h2{font-size:22px}h3{font-size:16px}
+button,input,select,textarea{font:inherit}
+.btn{border:0;border-radius:10px;padding:9px 16px;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--g2)}
+.btn.sec{background:#fff;color:var(--g);border:1px solid var(--line)}
+.btn.del{background:#fff;color:var(--red);border:1px solid #f0d4d2}
+.btn.sm{padding:5px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);margin:10px 0}
+.chk input{width:auto}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;width:min(400px,100%)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand svg{width:36px;height:36px}
+.brand b{font-family:Manrope;font-size:17px}
+.brand span{display:block;font-size:12px;color:var(--mut)}
+.msg{font-size:14px;margin:10px 0 0;min-height:1.2em}
+.msg.err{color:var(--red)}.msg.ok{color:var(--g)}
+.link{background:none;border:0;color:var(--g);cursor:pointer;padding:0;text-decoration:underline;font-size:14px}
+/* app */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.top .brand{margin:0;flex:1}
+.top a{color:var(--g);font-size:14px}
+nav{max-width:1100px;margin:auto;display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+nav button{border:0;background:none;padding:10px 12px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--g);border-color:var(--lime)}
+nav .n{background:var(--y);color:var(--ink);border-radius:20px;padding:0 7px;font-size:12px;margin-left:4px}
+main{max-width:1100px;margin:auto;padding:22px 18px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600;background:#eef3f0;color:var(--mut)}
+.pill.novo{background:#fff3d6;color:#7a5400}.pill.confirmado{background:#e2f2e8;color:var(--g)}.pill.concluido{background:#eef3f0}.pill.cancelado{background:#fbeaea;color:var(--red)}
+.pill.on{background:#e2f2e8;color:var(--g)}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.bar h2{flex:1;margin:0}
+.bar select{width:auto}
+table.h{width:100%;border-collapse:collapse}
+table.h td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.h input[type=time]{width:110px;padding:6px 8px}
+table.h td:first-child{font-weight:600;width:130px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}table.h input[type=time]{width:90px}}
+.edit{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+.empty{text-align:center;color:var(--mut);padding:30px}
+.tr{border:1px dashed var(--line);border-radius:12px;padding:4px 14px 12px;margin-top:12px;background:#fbfdfc}
+.tr summary{cursor:pointer;font-weight:600;color:var(--g);padding:8px 0;font-size:14px}
+.lg{display:inline-block;font-size:11px;font-weight:700;background:#eef3f0;color:var(--mut);border-radius:6px;padding:1px 6px;margin-right:6px}
+.help{background:#f0f7f2;border:1px solid #d6eadc;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="100 78 610 630"><g>
+      <rect x="100" y="78" width="610" height="630" rx="40" fill="#fff"/>
+      <rect x="108" y="85" width="592" height="615" rx="130" fill="#016545"/>
+      <rect x="356" y="210" width="98" height="366" rx="46" fill="#6BB731"/>
+      <rect x="222" y="344" width="366" height="98" rx="46" fill="#6BB731"/>
+    </g></symbol></svg>
+
+<!-- Entrada -->
+<div class="login" id="vLogin" hidden>
+  <form id="fLogin">
+    <div class="brand"><svg><use href="#lg"/></svg><div><b>Farmácia Tiago Protótipo</b><span>Gestão do site</span></div></div>
+    <div class="help" style="margin:0 0 12px">Demonstração: entre com <b>demo@exemplo.pt</b> e a palavra-passe <b>demo1234</b>. As alterações ficam guardadas só neste browser.</div>
+    <h2 id="lTit">Entrar</h2>
+    <label for="lEmail">Email</label>
+    <input id="lEmail" type="email" autocomplete="email" required>
+    <label for="lPass">Palavra-passe</label>
+    <input id="lPass" type="password" autocomplete="current-password" minlength="8" required>
+    <div class="acts" style="justify-content:space-between;align-items:center">
+      <span></span>
+      <button class="btn" id="lBtn">Entrar</button>
+    </div>
+    <p class="msg" id="lMsg"></p>
+  </form>
+</div>
+
+<!-- Sem acesso -->
+<div class="login" id="vNo" hidden>
+  <div class="card" style="max-width:420px">
+    <h2>Sem acesso</h2>
+    <p>A conta <b id="noEmail"></b> não está autorizada a gerir o site. Peça ao responsável para adicionar este email à lista de autorizados.</p>
+    <button class="btn sec" data-sair>Sair</button>
+  </div>
+</div>
+
+<!-- Aplicação -->
+<div id="vApp" hidden>
+<header>
+  <div class="top">
+    <div class="brand"><svg><use href="#lg"/></svg><div><b>Farmácia Tiago Protótipo</b><span>Gestão do site</span></div></div>
+    <a href="../" target="_blank" rel="noopener">Ver site ↗</a>
+    <button class="btn sec sm" id="reporDemo" title="Volta aos dados iniciais da demonstração">Repor demo</button>
+    <button class="btn sec sm" data-sair>Sair</button>
+  </div>
+  <nav id="nav">
+    <button data-t="pedidos">Pedidos<span class="n" id="nNovos" hidden></span></button>
+    <button data-t="horarios">Horários</button>
+    <button data-t="textos">Textos</button>
+    <button data-t="servicos">Serviços</button>
+    <button data-t="publicacoes">Publicações</button>
+    <button data-t="avisos">Avisos</button>
+  </nav>
+</header>
+<main id="main"></main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../assets/demo-db.js"></script>
+<script>
+const sb=supabase.createClient(SB_CONFIG.url,SB_CONFIG.key);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)};
+const falhou=e=>{console.error(e);toast('Não foi possível guardar: '+(e.message||e))};
+const show=v=>{for(const id of ['vLogin','vNo','vApp'])$('#'+id).hidden=id!==v};
+const DN=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const ICONES={gota:'Gota (análises)',cor:'Coração',seringa:'Seringa (vacinas, injetáveis)',tubo:'Tubo (testes)',olho:'Olho',pe:'Pé (podologia)',maca:'Maçã (nutrição)',caixa:'Caixa (medicamentos)'};
+const TIPOS={servico:'Marcação de serviço',reserva:'Reserva de produtos'};
+const PERIODOS={manha:'Manhã',tarde:'Tarde'};
+const ESTADOS=['novo','confirmado','concluido','cancelado'];
+const EST_NOME={novo:'Novo',confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'};
+const dataPT=d=>d?new Date(d).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+const dataHoraPT=d=>d?new Date(d).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+const hoje=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const nn=v=>{v=(v||'').trim();return v||null};
+const trBox=(campos,o)=>`<details class="tr"${campos.some(([k])=>o[k+'_en']||o[k+'_es'])?'':' open'}><summary>Traduções: inglês e espanhol</summary><p class="mut" style="margin:4px 0 0">Se deixar em branco, o site mostra o texto em português.</p>${['en','es'].map(l=>campos.map(([k,lab,area])=>`<label><span class="lg">${l.toUpperCase()}</span>${lab}</label>${area?`<textarea class="${k}_${l}" rows="${area}">${esc(o[k+'_'+l])}</textarea>`:`<input class="${k}_${l}" value="${esc(o[k+'_'+l])}">`}`).join('')).join('')}</details>`;
+const trLer=(ed,campos)=>{const r={};for(const [k] of campos)for(const l of ['en','es'])r[k+'_'+l]=nn(ed.querySelector('.'+k+'_'+l).value);return r};
+const slugify=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+/* ---------- entrada ---------- */
+let criar=false;
+if($('#lModo'))$('#lModo').onclick=()=>{criar=!criar;$('#lTit').textContent=criar?'Criar conta':'Entrar';$('#lBtn').textContent=criar?'Criar conta':'Entrar';$('#lModo').textContent=criar?'Já tenho conta. Entrar':'Primeira vez? Criar conta';$('#lPass').autocomplete=criar?'new-password':'current-password';$('#lMsg').textContent=''};
+$('#fLogin').onsubmit=async e=>{
+  e.preventDefault();
+  const m=$('#lMsg');m.className='msg';m.textContent='Um momento…';
+  const email=$('#lEmail').value.trim().toLowerCase(),password=$('#lPass').value;
+  if(criar){
+    const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});
+    if(error){m.className='msg err';m.textContent=error.message;return}
+    if(!data.session){m.className='msg ok';m.textContent='Conta criada. Abra o email de confirmação que lhe enviámos e depois entre aqui.';return}
+  }else{
+    const {error}=await sb.auth.signInWithPassword({email,password});
+    if(error){m.className='msg err';m.textContent=/Invalid login/i.test(error.message)?'Email ou palavra-passe errados.':/not confirmed/i.test(error.message)?'Ainda não confirmou o email. Veja a sua caixa de correio.':error.message;return}
+  }
+  m.textContent='';arrancar();
+};
+document.addEventListener('click',async e=>{if(e.target.closest('[data-sair]')){await sb.auth.signOut();show('vLogin')}});
+
+async function arrancar(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show('vLogin');return}
+  const {data}=await sb.from('administradores').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(!data){$('#noEmail').textContent=session.user.email;show('vNo');return}
+  show('vApp');
+  abrir(location.hash.slice(1)||'pedidos');
+  contarNovos();
+}
+
+/* ---------- navegação ---------- */
+const VISTAS={};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.t}};
+addEventListener('hashchange',()=>{if(!$('#vApp').hidden)abrir(location.hash.slice(1))});
+function abrir(t){
+  if(!VISTAS[t])t='pedidos';
+  for(const b of document.querySelectorAll('#nav button'))b.classList.toggle('on',b.dataset.t===t);
+  $('#main').innerHTML='<p class="empty">A carregar…</p>';
+  VISTAS[t]().catch(e=>{$('#main').innerHTML=`<p class="empty">Erro ao carregar: ${esc(e.message||e)}</p>`});
+}
+async function contarNovos(){
+  const {count}=await sb.from('pedidos').select('id',{count:'exact',head:true}).eq('estado','novo');
+  const n=$('#nNovos');n.hidden=!count;n.textContent=count||'';
+}
+
+/* ---------- pedidos ---------- */
+let filtroPed='abertos';
+VISTAS.pedidos=async()=>{
+  let q=sb.from('pedidos').select('*').order('criado_em',{ascending:false}).limit(200);
+  if(filtroPed==='abertos')q=q.in('estado',['novo','confirmado']);else if(filtroPed!=='todos')q=q.eq('estado',filtroPed);
+  const {data,error}=await q;if(error)throw error;
+  const {data:sv}=await sb.from('servicos').select('slug,nome');
+  const SN=Object.fromEntries((sv||[]).map(s=>[s.slug,s.nome]));
+  const apagarEm=p=>{if(!p.fechado_em)return null;const d=new Date(p.fechado_em);d.setMonth(d.getMonth()+6);return d};
+  const lim=new Date();lim.setMonth(lim.getMonth()-6);lim.setDate(lim.getDate()+3);
+  const {data:aApagar}=await sb.from('pedidos').select('id,nome,apelido,fechado_em').in('estado',['concluido','cancelado']).lte('fechado_em',lim.toISOString()).order('fechado_em');
+  const alerta=(aApagar||[]).length?`<div class="help" style="background:#fff3d6;border-color:#f2d58a"><b>⚠ ${aApagar.length} pedido${aApagar.length>1?'s vão':' vai'} ser apagado${aApagar.length>1?'s':''} nos próximos 3 dias</b> (6 meses depois de fechados, como diz a política de privacidade):<br>${aApagar.map(p=>`${esc(p.nome)} ${esc(p.apelido||'')}, a ${dataPT(apagarEm(p))}`).join('<br>')}</div>`:'';
+  $('#main').innerHTML=`<div class="bar"><h2>Pedidos</h2>
+    <select id="fPed"><option value="abertos">Por tratar (novos e confirmados)</option>${ESTADOS.map(s=>`<option value="${s}">${EST_NOME[s]}</option>`).join('')}<option value="todos">Todos</option></select></div>
+    ${alerta}<div class="help">Pedidos feitos pelos utentes no site. Ligue para o utente para combinar e depois mude o estado. Os pedidos concluídos ou cancelados são apagados 6 meses depois.</div>
+    ${data.length?data.map(p=>`<div class="card"><div class="row">
+      <div class="grow"><b>${esc(p.nome)} ${esc(p.apelido||'')}</b> · <a href="tel:${esc(p.telefone)}">${esc(p.telefone)}</a>${p.email?` · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:''}<br>
+      <span class="mut">${TIPOS[p.tipo]||esc(p.tipo)} · recebido ${dataHoraPT(p.criado_em)}${p.fechado_em?' · apagado a '+dataPT(apagarEm(p)):''}</span></div>
+      <span class="pill ${p.estado}">${EST_NOME[p.estado]||esc(p.estado)}</span></div>
+      <p style="margin:10px 0 0">${p.tipo==='servico'?`<b>Serviço:</b> ${esc(SN[p.servico_slug]||p.servico_slug||'não indicado')}<br>`:''}
+      ${p.produtos?`<b>Produtos:</b> ${esc(p.produtos)}<br>`:''}${p.tipo==='reserva'?`<b>Tem receita:</b> ${p.tem_receita?'Sim':'Não'}<br>`:''}${p.receita_numero?`<b>Receita n.º:</b> <code>${esc(p.receita_numero)}</code> · <b>Acesso:</b> <code>${esc(p.receita_acesso)}</code>${p.receita_opcao?` · <b>Opção:</b> <code>${esc(p.receita_opcao)}</code>`:''}<br>`:''}
+      ${p.data_preferida?`<b>Data preferida:</b> ${dataPT(p.data_preferida)}${p.periodo?' ('+(PERIODOS[p.periodo]||esc(p.periodo))+')':''}<br>`:''}
+      ${p.observacoes?`<b>Observações:</b> ${esc(p.observacoes)}`:''}</p>
+      <div class="acts">${ESTADOS.filter(s=>s!==p.estado).map(s=>`<button class="btn sm ${s==='cancelado'?'del':'sec'}" data-est="${s}" data-id="${p.id}">Marcar ${EST_NOME[s].toLowerCase()}</button>`).join('')}</div></div>`).join('')
+    :'<p class="empty">Não há pedidos nesta lista.</p>'}`;
+  $('#fPed').value=filtroPed;
+  $('#fPed').onchange=e=>{filtroPed=e.target.value;abrir('pedidos')};
+  $('#main').onclick=async e=>{const b=e.target.closest('[data-est]');if(!b)return;b.disabled=true;
+    const {error}=await sb.from('pedidos').update({estado:b.dataset.est}).eq('id',b.dataset.id);
+    if(error)return falhou(error);toast('Estado atualizado');contarNovos();abrir('pedidos')};
+};
+
+/* ---------- horários ---------- */
+VISTAS.horarios=async()=>{
+  const {data,error}=await sb.from('horarios').select('*').order('dia');if(error)throw error;
+  const H=Object.fromEntries(data.map(r=>[r.dia,r]));
+  const t=v=>v?v.slice(0,5):'';
+  $('#main').innerHTML=`<div class="bar"><h2>Horários</h2></div>
+    <div class="help">Deixe o 2.º período vazio se não fecha ao almoço. O site mostra "Aberto/Fechado" com base nisto.</div>
+    <div class="card"><table class="h">${[1,2,3,4,5,6,0].map(d=>{const r=H[d]||{dia:d};return `<tr data-dia="${d}">
+      <td>${DN[d]}</td><td><label class="chk" style="margin:0"><input type="checkbox" class="fe" ${r.fechado?'checked':''}> Encerrada</label></td>
+      <td><div class="row" style="gap:6px"><input type="time" class="a1" value="${t(r.abre1)}">–<input type="time" class="f1" value="${t(r.fecha1)}"></div></td>
+      <td><div class="row" style="gap:6px"><input type="time" class="a2" value="${t(r.abre2)}">–<input type="time" class="f2" value="${t(r.fecha2)}"></div></td></tr>`}).join('')}</table>
+    <div class="acts"><button class="btn" id="gH">Guardar horários</button></div></div>`;
+  $('#gH').onclick=async()=>{
+    const rows=[];
+    for(const tr of document.querySelectorAll('tr[data-dia]')){
+      const g=c=>tr.querySelector(c).value||null,fe=tr.querySelector('.fe').checked;
+      const r={dia:+tr.dataset.dia,fechado:fe,abre1:fe?null:g('.a1'),fecha1:fe?null:g('.f1'),abre2:fe?null:g('.a2'),fecha2:fe?null:g('.f2')};
+      if(!fe&&(!r.abre1||!r.fecha1))return toast(DN[r.dia]+': indique a abertura e o fecho, ou marque Encerrada.');
+      if(!fe&&r.abre1>=r.fecha1)return toast(DN[r.dia]+': a hora de fecho tem de ser depois da abertura.');
+      if((r.abre2&&!r.fecha2)||(!r.abre2&&r.fecha2))return toast(DN[r.dia]+': o 2.º período precisa das duas horas.');
+      rows.push(r);
+    }
+    const {error}=await sb.from('horarios').upsert(rows,{onConflict:'dia'});
+    error?falhou(error):toast('Horários guardados');
+  };
+};
+
+/* ---------- textos ---------- */
+const PAG={inicio:'Página inicial',servicos:'Serviços',marcacoes:'Marcações',saude:'Saúde e prevenção',farmacia:'A farmácia',geral:'Contactos e dados gerais'};
+VISTAS.textos=async()=>{
+  const {data,error}=await sb.from('conteudos').select('*').order('chave');if(error)throw error;
+  const ord=Object.keys(PAG);
+  data.sort((a,b)=>ord.indexOf(a.pagina)-ord.indexOf(b.pagina));
+  let html='<div class="bar"><h2>Textos do site</h2></div><div class="help">Altere o texto e carregue em Guardar. Nos textos longos, deixe uma linha em branco entre parágrafos. PT é português, EN inglês e ES espanhol; se a tradução ficar vazia, o site mostra o português.</div>',pag='';
+  for(const c of data){
+    if(c.pagina!==pag){if(pag)html+='</div>';pag=c.pagina;html+=`<div class="card"><h3>${esc(PAG[pag]||pag)}</h3>`}
+    const longo=(c.valor||'').length>80||/\n/.test(c.valor||'');
+    const rows=Math.min(10,Math.ceil((c.valor||'').length/90)+2);
+    const campo=(cls,v)=>longo?`<textarea class="${cls}" rows="${rows}">${esc(v)}</textarea>`:`<input class="${cls}" value="${esc(v)}">`;
+    const traduz=c.pagina!=='geral';
+    html+=`<div data-chave="${esc(c.chave)}" style="padding-bottom:10px"><label>${esc(c.descricao||c.chave)}</label>
+      <div class="row" style="align-items:flex-start"><div class="grow">${traduz?'<span class="lg">PT</span>':''}${campo('v_pt',c.valor)}
+      ${traduz?`<div style="margin-top:6px"><span class="lg">EN</span>${campo('v_en',c.valor_en)}</div><div style="margin-top:6px"><span class="lg">ES</span>${campo('v_es',c.valor_es)}</div>`:''}</div>
+      <button class="btn sm sec" data-gc>Guardar</button></div></div>`;
+  }
+  $('#main').innerHTML=html+'</div>';
+  $('#main').onclick=async e=>{const b=e.target.closest('[data-gc]');if(!b)return;const w=b.closest('[data-chave]');
+    const g=c=>w.querySelector('.'+c),r={valor:g('v_pt').value.trim(),atualizado_em:new Date().toISOString()};
+    if(g('v_en')){r.valor_en=nn(g('v_en').value);r.valor_es=nn(g('v_es').value)}
+    const {error}=await sb.from('conteudos').update(r).eq('chave',w.dataset.chave);
+    error?falhou(error):toast('Texto guardado')};
+};
+
+/* ---------- serviços ---------- */
+const CS=[['nome','Nome'],['descricao','Descrição',3],['preparacao','Preparação',2]];
+VISTAS.servicos=async()=>{
+  const {data,error}=await sb.from('servicos').select('*').order('ordem');if(error)throw error;
+  const form=s=>`<div class="edit" data-id="${s.id||''}"><div class="g2">
+    <div><label>Nome</label><input class="nome" value="${esc(s.nome)}"></div>
+    <div><label>Ícone</label><select class="icone">${Object.entries(ICONES).map(([k,v])=>`<option value="${k}"${k===s.icone?' selected':''}>${v}</option>`).join('')}</select></div></div>
+    <label>Descrição</label><textarea class="descricao" rows="3">${esc(s.descricao)}</textarea>
+    <label>Preparação (o que o utente deve saber antes)</label><textarea class="preparacao" rows="2">${esc(s.preparacao)}</textarea>
+    ${trBox(CS,s)}
+    <div class="row"><label class="chk"><input type="checkbox" class="destaque"${s.destaque?' checked':''}> Destacar na página inicial</label>
+    <label class="chk"><input type="checkbox" class="ativo"${s.ativo!==false?' checked':''}> Visível no site</label>
+    <div><label style="margin-top:0">Ordem</label><input type="number" class="ordem" value="${s.ordem??0}" style="width:90px"></div></div>
+    <div class="acts">${s.id?'<button class="btn del sm" data-apagar>Apagar</button>':''}<button class="btn sec sm" data-cancelar>Cancelar</button><button class="btn sm" data-gs>Guardar</button></div></div>`;
+  $('#main').innerHTML=`<div class="bar"><h2>Serviços</h2><button class="btn" id="novoS">+ Novo serviço</button></div>
+    <div class="help">Os serviços com "Destacar" aparecem na página inicial (os 3 primeiros pela ordem).</div>
+    <div id="novoBox"></div>
+    ${data.map(s=>`<div class="card" data-sid="${s.id}"><div class="row"><div class="grow"><b>${esc(s.nome)}</b><br><span class="mut">${esc(s.descricao).slice(0,120)}</span></div>
+      ${s.destaque?'<span class="pill on">Destaque</span>':''}${s.ativo?'':'<span class="pill">Escondido</span>'}<button class="btn sec sm" data-editar>Editar</button></div></div>`).join('')}`;
+  const byId=Object.fromEntries(data.map(s=>[s.id,s]));
+  $('#novoS').onclick=()=>{$('#novoBox').innerHTML=`<div class="card"><h3>Novo serviço</h3>${form({icone:'gota',ativo:true,ordem:(data.at(-1)?.ordem||0)+1})}</div>`};
+  $('#main').onclick=async e=>{
+    const t=e.target;
+    if(t.closest('[data-editar]')){const c=t.closest('[data-sid]');if(!c.querySelector('.edit'))c.insertAdjacentHTML('beforeend',form(byId[c.dataset.sid]));return}
+    if(t.closest('[data-cancelar]')){abrir('servicos');return}
+    const ed=t.closest('.edit');if(!ed)return;const id=ed.dataset.id;
+    if(t.closest('[data-apagar]')){if(!confirm('Apagar este serviço? Pode, em vez disso, desmarcar "Visível no site".'))return;
+      const {error}=await sb.from('servicos').delete().eq('id',id);return error?falhou(error):(toast('Serviço apagado'),abrir('servicos'))}
+    if(t.closest('[data-gs]')){
+      const v=c=>ed.querySelector('.'+c),r={nome:v('nome').value.trim(),icone:v('icone').value,descricao:v('descricao').value.trim(),preparacao:v('preparacao').value.trim(),destaque:v('destaque').checked,ativo:v('ativo').checked,ordem:+v('ordem').value||0,atualizado_em:new Date().toISOString(),...trLer(ed,CS)};
+      if(!r.nome)return toast('Indique o nome do serviço.');
+      const {error}=id?await sb.from('servicos').update(r).eq('id',id):await sb.from('servicos').insert({...r,slug:slugify(r.nome)+'-'+Date.now().toString(36).slice(-4)});
+      error?falhou(error):(toast('Serviço guardado'),abrir('servicos'));
+    }
+  };
+};
+
+/* ---------- publicações ---------- */
+const CP=[['titulo','Título'],['resumo','Resumo',2],['corpo','Texto',6]];
+VISTAS.publicacoes=async()=>{
+  const {data,error}=await sb.from('publicacoes').select('*').order('publicado_em',{ascending:false,nullsFirst:true});if(error)throw error;
+  const form=p=>`<div class="edit" data-id="${p.id||''}">
+    <label>Título</label><input class="titulo" value="${esc(p.titulo)}">
+    <label>Resumo (1 a 2 frases)</label><textarea class="resumo" rows="2">${esc(p.resumo)}</textarea>
+    <label>Texto. Comece uma linha com "- " para fazer uma lista.</label><textarea class="corpo" rows="8">${esc(p.corpo)}</textarea>
+    ${trBox(CP,p)}
+    <label class="chk"><input type="checkbox" class="publicado"${p.publicado?' checked':''}> Publicado no site</label>
+    <div class="acts">${p.id?'<button class="btn del sm" data-apagar>Apagar</button>':''}<button class="btn sec sm" data-cancelar>Cancelar</button><button class="btn sm" data-gp>Guardar</button></div></div>`;
+  $('#main').innerHTML=`<div class="bar"><h2>Publicações</h2><button class="btn" id="novoP">+ Nova publicação</button></div>
+    <div class="help">Aparecem na página "Saúde e prevenção", da mais recente para a mais antiga.</div><div id="novoBox"></div>
+    ${data.map(p=>`<div class="card" data-pid="${p.id}"><div class="row"><div class="grow"><b>${esc(p.titulo)}</b><br><span class="mut">${p.publicado?'Publicada '+dataPT(p.publicado_em):'Rascunho'}</span></div>
+      <span class="pill ${p.publicado?'on':''}">${p.publicado?'Publicada':'Rascunho'}</span><button class="btn sec sm" data-editar>Editar</button></div></div>`).join('')||'<p class="empty">Ainda não há publicações.</p>'}`;
+  const byId=Object.fromEntries(data.map(p=>[p.id,p]));
+  $('#novoP').onclick=()=>{$('#novoBox').innerHTML=`<div class="card"><h3>Nova publicação</h3>${form({publicado:false})}</div>`};
+  $('#main').onclick=async e=>{
+    const t=e.target;
+    if(t.closest('[data-editar]')){const c=t.closest('[data-pid]');if(!c.querySelector('.edit'))c.insertAdjacentHTML('beforeend',form(byId[c.dataset.pid]));return}
+    if(t.closest('[data-cancelar]')){abrir('publicacoes');return}
+    const ed=t.closest('.edit');if(!ed)return;const id=ed.dataset.id;
+    if(t.closest('[data-apagar]')){if(!confirm('Apagar esta publicação de vez?'))return;
+      const {error}=await sb.from('publicacoes').delete().eq('id',id);return error?falhou(error):(toast('Publicação apagada'),abrir('publicacoes'))}
+    if(t.closest('[data-gp]')){
+      const v=c=>ed.querySelector('.'+c),pub=v('publicado').checked,ant=byId[id];
+      const r={titulo:v('titulo').value.trim(),resumo:v('resumo').value.trim(),corpo:v('corpo').value.trim(),publicado:pub,atualizado_em:new Date().toISOString(),...trLer(ed,CP)};
+      if(!r.titulo)return toast('Indique o título.');
+      if(pub&&!(ant&&ant.publicado_em))r.publicado_em=new Date().toISOString();
+      const {error}=id?await sb.from('publicacoes').update(r).eq('id',id):await sb.from('publicacoes').insert(r);
+      error?falhou(error):(toast(pub?'Publicação guardada e visível no site':'Rascunho guardado'),abrir('publicacoes'));
+    }
+  };
+};
+
+/* ---------- avisos ---------- */
+VISTAS.avisos=async()=>{
+  const {data,error}=await sb.from('avisos').select('*').order('inicio',{ascending:false});if(error)throw error;
+  const td=hoje();
+  const estado=a=>!a.ativo?'Desligado':a.inicio>td?'Agendado':(a.fim&&a.fim<td)?'Terminado':'Visível agora';
+  $('#main').innerHTML=`<div class="bar"><h2>Avisos</h2></div>
+    <div class="help">Uma faixa verde no topo do site, por exemplo "Encerrados no dia 25 de dezembro". Aparece só entre as datas indicadas.</div>
+    <div class="card"><h3>Novo aviso</h3><label><span class="lg">PT</span>Texto</label><input id="aTxt" maxlength="200">
+    <div class="g2"><div><label><span class="lg">EN</span>Em inglês (opcional)</label><input id="aTxtEn" maxlength="200"></div><div><label><span class="lg">ES</span>Em espanhol (opcional)</label><input id="aTxtEs" maxlength="200"></div></div>
+    <div class="g2"><div><label>Mostrar a partir de</label><input type="date" id="aIni" value="${td}"></div><div><label>Até (opcional)</label><input type="date" id="aFim"></div></div>
+    <div class="acts"><button class="btn" id="aAdd">Adicionar aviso</button></div></div>
+    ${data.map(a=>`<div class="card"><div class="row"><div class="grow"><b>${esc(a.texto)}</b>${a.texto_en?`<br><span class="mut"><span class="lg">EN</span>${esc(a.texto_en)}</span>`:''}${a.texto_es?`<br><span class="mut"><span class="lg">ES</span>${esc(a.texto_es)}</span>`:''}<br><span class="mut">${dataPT(a.inicio)}${a.fim?' a '+dataPT(a.fim):' em diante'}</span></div>
+      <span class="pill ${estado(a)==='Visível agora'?'on':''}">${estado(a)}</span>
+      <button class="btn sec sm" data-tog="${a.id}" data-v="${a.ativo?0:1}">${a.ativo?'Desligar':'Ligar'}</button><button class="btn del sm" data-del="${a.id}">Apagar</button></div></div>`).join('')}`;
+  $('#aAdd').onclick=async()=>{const texto=$('#aTxt').value.trim(),inicio=$('#aIni').value,fim=$('#aFim').value||null;
+    if(!texto||!inicio)return toast('Escreva o texto e a data de início.');if(fim&&fim<inicio)return toast('A data final é anterior à inicial.');
+    const {error}=await sb.from('avisos').insert({texto,texto_en:nn($('#aTxtEn').value),texto_es:nn($('#aTxtEs').value),inicio,fim,ativo:true});error?falhou(error):(toast('Aviso adicionado'),abrir('avisos'))};
+  $('#main').onclick=async e=>{const t=e.target.closest('[data-tog],[data-del]');if(!t)return;
+    if(t.dataset.del){if(!confirm('Apagar este aviso?'))return;const {error}=await sb.from('avisos').delete().eq('id',t.dataset.del);return error?falhou(error):abrir('avisos')}
+    const {error}=await sb.from('avisos').update({ativo:t.dataset.v==='1'}).eq('id',t.dataset.tog);error?falhou(error):abrir('avisos')};
+};
+
+$('#reporDemo').onclick=()=>{if(confirm('Repor todos os dados da demonstração? Perde as alterações feitas neste browser.')){DEMO_RESET();toast('Dados da demonstração repostos');abrir(location.hash.slice(1)||'pedidos');contarNovos()}};
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')show('vLogin')});
+arrancar();
+</script>
+</body>
+</html>
