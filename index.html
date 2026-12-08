@@ -31,7 +31,7 @@ img,svg{max-width:100%}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .test{background:var(--sun);color:#2a1f00;font-size:14px;text-align:center;padding:6px 16px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(16px,min(5vw,40px));max-width:1240px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 20px Manrope,sans-serif;letter-spacing:-.02em}
 .brand svg{width:40px;height:40px;flex:none}
 nav{display:flex;gap:4px;flex-wrap:nowrap;flex-shrink:0;margin-left:auto}
@@ -140,6 +140,7 @@ footer a{color:#bfe5a3}
 .aviso{background:#016545;color:#fff;text-align:center;padding:10px 16px;font-weight:600}
 .aviso p{margin:0 auto}
 .note{font-size:14px;color:var(--mute)}
+header.tight nav a{padding:10px 6px;font-size:14.5px}header.tight .bar{gap:10px}
 header.compact nav{display:none;width:100%;flex-direction:column;order:3}header.compact nav.open{display:flex}header.compact nav a{font-size:17px;padding:12px}header.compact .menu{display:inline-flex;align-items:center;margin-left:0;order:2}header.compact .langs{margin-left:auto}
 @media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.tile{border-right:0;border-bottom:1px solid var(--line)}.tile:last-child{border-bottom:0}.mark{height:90%;top:30%}}
 @media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 100%}.brand{gap:8px}.brand span{font-size:16px}.brand svg{width:30px;height:30px}.bar{gap:8px}.lang-btn{padding:0 9px}.menu{padding:0 10px}}
@@ -565,19 +566,26 @@ const setLang=l=>{
 };
 // menu compacto (☰) quando o menu completo não cabe numa linha, seja qual for o idioma ou o tipo de letra
 const hdr=document.querySelector('header'),brandEl=document.querySelector('.brand'),langsEl=document.querySelector('.langs');
+// decide com o idioma mais comprido, para o cabeçalho não mudar quando se troca de idioma
 const fitHeader=()=>{
-  hdr.classList.remove('compact');
-  const navEl=document.getElementById('nav');
-  const top=brandEl.getBoundingClientRect().top;
-  const caber=Math.abs(navEl.getBoundingClientRect().top-top)<20&&Math.abs(langsEl.getBoundingClientRect().top-top)<20&&navEl.scrollWidth<=navEl.clientWidth+1;
-  hdr.classList.toggle('compact',!caber||innerWidth<700);
+  const navEl=document.getElementById('nav'),links=[...navEl.querySelectorAll('a[data-i]')];
+  const cabe=()=>{const top=brandEl.getBoundingClientRect().top;return Math.abs(navEl.getBoundingClientRect().top-top)<20&&Math.abs(langsEl.getBoundingClientRect().top-top)<20&&navEl.scrollWidth<=navEl.clientWidth+1};
+  const cabeTodos=()=>{const atual=links.map(a=>a.innerHTML);let ok=true;
+    for(const l of LANGS){links.forEach(a=>a.innerHTML=l==='pt'?a._pt:(T[l][a.dataset.i]??a._pt));if(!cabe()){ok=false;break}}
+    links.forEach((a,i)=>a.innerHTML=atual[i]);return ok};
+  hdr.classList.remove('compact','tight');
+  if(innerWidth<700){hdr.classList.add('compact');return}
+  if(cabeTodos())return;
+  hdr.classList.add('tight');
+  if(cabeTodos())return;
+  hdr.classList.remove('tight');hdr.classList.add('compact');
 };
 addEventListener('resize',fitHeader);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeader);
 const langBtn=document.getElementById('langBtn'),langMenu=document.getElementById('langMenu');
 const langOpen=o=>{langMenu.hidden=!o;langBtn.setAttribute('aria-expanded',o)};
 langBtn.addEventListener('click',()=>{langOpen(langMenu.hidden);if(!langMenu.hidden)langMenu.querySelector('[aria-current=true]').focus()});
-langMenu.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang);langOpen(false);langBtn.focus();fitHeader()}});
+langMenu.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang);langOpen(false);langBtn.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.langs'))langOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!langMenu.hidden){langOpen(false);langBtn.focus()}});
 setLang(LANG);fitHeader();
