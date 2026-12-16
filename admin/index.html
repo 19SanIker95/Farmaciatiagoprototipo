@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Gestão do site · Farmácia Tiago Protótipo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-style:normal;font-display:swap;src:url(../assets/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:500;font-style:normal;font-display:swap;src:url(../assets/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:600;font-style:normal;font-display:swap;src:url(../assets/fonts/manrope-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:700;font-style:normal;font-display:swap;src:url(../assets/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-style:normal;font-display:swap;src:url(../assets/fonts/manrope-latin-800-normal.woff2) format('woff2')}
 :root{color-scheme:light;--g:#016545;--g2:#0b7a55;--lime:#6BB731;--y:#F2B632;--ink:#16231d;--mut:#5d6b64;--line:#dfe7e2;--bg:#f5f8f6;--red:#b3261e}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -35,6 +40,15 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 
 .brand span{display:block;font-size:12px;color:var(--mut)}
 .msg{font-size:14px;margin:10px 0 0;min-height:1.2em}
 .msg.err{color:var(--red)}.msg.ok{color:var(--g)}
+.cap:empty{display:none}.cap{margin-top:12px}
+.passos{padding-left:20px;margin:12px 0 6px;font-size:14px}.passos li{margin:4px 0}
+.qr{display:grid;place-items:center;margin:6px 0}.qr img{width:190px;height:190px;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff}
+.seg{display:block;word-break:break-all;background:#eef3f0;border-radius:8px;padding:8px 10px;font-size:14px;letter-spacing:.5px}
+#mCod{font-size:22px;letter-spacing:6px;text-align:center}
+.esp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}.esp .chk{margin:4px 0;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(22,35,29,.45);display:grid;place-items:center;padding:20px;z-index:20}.modal .card{width:min(440px,100%);margin:0}
+select.sm{padding:5px 8px;font-size:13px}
+#papel:empty{display:none}
 .link{background:none;border:0;color:var(--g);cursor:pointer;padding:0;text-decoration:underline;font-size:14px}
 /* app */
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
@@ -60,6 +74,11 @@ table.h{width:100%;border-collapse:collapse}
 table.h td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 table.h input[type=time]{width:110px;padding:6px 8px}
 table.h td:first-child{font-weight:600;width:130px}
+.iv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.iv span{display:inline-flex;gap:4px;align-items:center}
+.iv input[type=time]{width:118px;padding:5px 7px}
+.iv .x{border:0;background:none;color:var(--red);font-size:18px;cursor:pointer;padding:0 4px}
+.hora{display:inline-block;background:#e2f2e8;color:var(--g);border-radius:8px;padding:1px 8px;font-weight:600}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 @media(max-width:640px){.g2{grid-template-columns:1fr}table.h input[type=time]{width:90px}}
 .edit{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
@@ -74,7 +93,7 @@ table.h td:first-child{font-weight:600;width:130px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="100 78 610 630"><g>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="100 78 610 630"><g >
       <rect x="100" y="78" width="610" height="630" rx="40" fill="#fff"/>
       <rect x="108" y="85" width="592" height="615" rx="130" fill="#016545"/>
       <rect x="356" y="210" width="98" height="366" rx="46" fill="#6BB731"/>
@@ -85,17 +104,61 @@ table.h td:first-child{font-weight:600;width:130px}
 <div class="login" id="vLogin" hidden>
   <form id="fLogin">
     <div class="brand"><svg><use href="#lg"/></svg><div><b>Farmácia Tiago Protótipo</b><span>Gestão do site</span></div></div>
-    <div class="help" style="margin:0 0 12px">Demonstração: entre com <b>demo@exemplo.pt</b> e a palavra-passe <b>demo1234</b>. As alterações ficam guardadas só neste browser.</div>
-    <h2 id="lTit">Entrar</h2>
+    <div class="help" style="margin:0 0 12px">Demonstração: entre com <b>demo@exemplo.pt</b> (admin) ou <b>especialista@exemplo.pt</b> (especialista de podologia), palavra-passe <b>demo123456</b>. As alterações ficam guardadas só neste browser.</div>
+    <h2>Entrar</h2>
     <label for="lEmail">Email</label>
-    <input id="lEmail" type="email" autocomplete="email" required>
-    <label for="lPass">Palavra-passe</label>
-    <input id="lPass" type="password" autocomplete="current-password" minlength="8" required>
+    <input id="lEmail" type="email" autocomplete="username" required>
+    <div id="lPassBox">
+      <label for="lPass">Palavra-passe</label>
+      <input id="lPass" type="password" autocomplete="current-password" required>
+    </div>
+    <div class="cap" id="lCap"></div>
     <div class="acts" style="justify-content:space-between;align-items:center">
-      <span></span>
+      <button type="button" class="link" id="lModo">Esqueci-me da palavra-passe</button>
       <button class="btn" id="lBtn">Entrar</button>
     </div>
     <p class="msg" id="lMsg"></p>
+    <p class="mut" style="margin:14px 0 0">As contas são criadas pelo administrador. Se precisa de acesso, fale com o responsável.</p>
+  </form>
+</div>
+
+<!-- Nova palavra-passe (convite, recuperação ou palavra-passe fraca) -->
+<div class="login" id="vPass" hidden>
+  <form id="fPass">
+    <div class="brand"><svg><use href="#lg"/></svg><div><b>Farmácia Tiago Protótipo</b><span>Gestão do site</span></div></div>
+    <h2>Definir palavra-passe</h2>
+    <p class="mut" id="pTxt" style="margin:0">Escolha uma palavra-passe nova para esta conta.</p>
+    <input type="email" id="pUser" autocomplete="username" hidden>
+    <label for="pNova">Palavra-passe nova</label>
+    <input id="pNova" type="password" autocomplete="new-password" required>
+    <label for="pRep">Repetir palavra-passe</label>
+    <input id="pRep" type="password" autocomplete="new-password" required>
+    <p class="mut" style="margin:6px 0 0">Pelo menos 10 caracteres, com letras e números.</p>
+    <div class="acts"><button type="button" class="btn sec" data-sair>Cancelar</button><button class="btn">Guardar</button></div>
+    <p class="msg" id="pMsg"></p>
+  </form>
+</div>
+
+<!-- Verificação em dois passos (app de autenticação) -->
+<div class="login" id="vMfa" hidden>
+  <form id="fMfa">
+    <div class="brand"><svg><use href="#lg"/></svg><div><b>Farmácia Tiago Protótipo</b><span>Gestão do site</span></div></div>
+    <h2 id="mTit">Verificação em dois passos</h2>
+    <div id="mNovo" hidden>
+      <p class="mut" style="margin:0">Para proteger o backoffice, ligue esta conta a uma app de autenticação (Google Authenticator, Microsoft Authenticator ou outra).</p>
+      <ol class="passos">
+        <li>Abra a app no telemóvel e toque em <b>+</b> → <b>Ler código QR</b>.</li>
+        <li>Aponte a câmara para este código:</li>
+      </ol>
+      <div class="qr"><img id="mQr" alt="Código QR para a app de autenticação"></div>
+      <details class="tr"><summary>Não consegue ler o código?</summary><p class="mut" style="margin:4px 0">Na app escolha <b>Introduzir chave</b> e escreva:</p><code id="mSeg" class="seg"></code></details>
+      <ol class="passos" start="3"><li>Escreva abaixo o número de 6 dígitos que a app mostra.</li></ol>
+    </div>
+    <p class="mut" id="mJa" hidden style="margin:0">Abra a app de autenticação no telemóvel e escreva o número de 6 dígitos da <b>Farmácia Tiago Protótipo</b>.</p>
+    <label for="mCod">Código de 6 dígitos</label>
+    <input id="mCod" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    <div class="acts"><button type="button" class="btn sec" data-sair>Sair</button><button class="btn" id="mBtn">Confirmar</button></div>
+    <p class="msg" id="mMsg"></p>
   </form>
 </div>
 
@@ -113,17 +176,20 @@ table.h td:first-child{font-weight:600;width:130px}
 <header>
   <div class="top">
     <div class="brand"><svg><use href="#lg"/></svg><div><b>Farmácia Tiago Protótipo</b><span>Gestão do site</span></div></div>
+    <span class="pill" id="papel" title="O seu papel no backoffice"></span>
     <a href="../" target="_blank" rel="noopener">Ver site ↗</a>
     <button class="btn sec sm" id="reporDemo" title="Volta aos dados iniciais da demonstração">Repor demo</button>
     <button class="btn sec sm" data-sair>Sair</button>
   </div>
   <nav id="nav">
     <button data-t="pedidos">Pedidos<span class="n" id="nNovos" hidden></span></button>
+    <button data-t="agenda">Agenda</button>
     <button data-t="horarios">Horários</button>
     <button data-t="textos">Textos</button>
     <button data-t="servicos">Serviços</button>
     <button data-t="publicacoes">Publicações</button>
     <button data-t="avisos">Avisos</button>
+    <button data-t="utilizadores">Utilizadores</button>
   </nav>
 </header>
 <main id="main"></main>
@@ -138,7 +204,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)};
 const falhou=e=>{console.error(e);toast('Não foi possível guardar: '+(e.message||e))};
-const show=v=>{for(const id of ['vLogin','vNo','vApp'])$('#'+id).hidden=id!==v};
+const show=v=>{for(const id of ['vLogin','vPass','vMfa','vNo','vApp'])$('#'+id).hidden=id!==v};
 const DN=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 const ICONES={gota:'Gota (análises)',cor:'Coração',seringa:'Seringa (vacinas, injetáveis)',tubo:'Tubo (testes)',olho:'Olho',pe:'Pé (podologia)',maca:'Maçã (nutrição)',caixa:'Caixa (medicamentos)'};
 const TIPOS={servico:'Marcação de serviço',reserva:'Reserva de produtos'};
@@ -146,6 +212,8 @@ const PERIODOS={manha:'Manhã',tarde:'Tarde'};
 const ESTADOS=['novo','confirmado','concluido','cancelado'];
 const EST_NOME={novo:'Novo',confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'};
 const dataPT=d=>d?new Date(d).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+const DIAS_C=['dom','seg','ter','qua','qui','sex','sáb'];
+const horaMarcada=p=>{const d=new Date(p.marcado_para);const dia=new Date(d.toLocaleString('en-US',{timeZone:'Europe/Lisbon'}));return `${DIAS_C[dia.getDay()]} ${d.toLocaleDateString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit'})} às ${d.toLocaleTimeString('pt-PT',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit'})}`};
 const dataHoraPT=d=>d?new Date(d).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 const hoje=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
 const nn=v=>{v=(v||'').trim();return v||null};
@@ -154,40 +222,145 @@ const trLer=(ed,campos)=>{const r={};for(const [k] of campos)for(const l of ['en
 const slugify=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 /* ---------- entrada ---------- */
-let criar=false;
-if($('#lModo'))$('#lModo').onclick=()=>{criar=!criar;$('#lTit').textContent=criar?'Criar conta':'Entrar';$('#lBtn').textContent=criar?'Criar conta':'Entrar';$('#lModo').textContent=criar?'Já tenho conta. Entrar':'Primeira vez? Criar conta';$('#lPass').autocomplete=criar?'new-password':'current-password';$('#lMsg').textContent=''};
+// Tipo de link de email (convite ou recuperação), lido antes de o Supabase limpar o endereço.
+const LINK=new URLSearchParams(location.hash.slice(1)).get('type');
+const LINK_ERRO=new URLSearchParams(location.hash.slice(1)).get('error_description');
+const passFraca=p=>p.length<10||!/[A-Za-zÀ-ÿ]/.test(p)||!/\d/.test(p);
+const MSG_FRACA='A palavra-passe tem de ter pelo menos 10 caracteres, com letras e números.';
+
+/* Captcha invisível (Cloudflare Turnstile). Só fica ativo quando SB_CONFIG.turnstile tiver a chave do site. */
+let capId=null,capToken=null,capEspera=[],capErro=null;
+const capAtivo=()=>!!SB_CONFIG.turnstile;
+function capCarregar(){
+  if(!capAtivo()||window.turnstile)return;
+  window.capPronto=()=>{capId=turnstile.render('#lCap',{sitekey:SB_CONFIG.turnstile,appearance:'interaction-only',
+    callback:t=>{capToken=t;capEspera.splice(0).forEach(f=>f(t))},'expired-callback':()=>{capToken=null},'error-callback':c=>{capToken=null;capErro=c;capEspera.splice(0).forEach(f=>f(null));return true}})};
+  const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=capPronto&render=explicit';sc.async=true;document.head.appendChild(sc);
+}
+const capFalhou=()=>new Error('A verificação de segurança falhou'+(capErro?` (código ${capErro})`:'')+'. Atualize a página e tente de novo.');
+const capObter=()=>!capAtivo()?Promise.resolve(undefined):capToken?Promise.resolve(capToken):capErro?Promise.reject(capFalhou()):new Promise((ok,ko)=>{capEspera.push(t=>t?ok(t):ko(capFalhou()));setTimeout(()=>ko(capFalhou()),20000)});
+const capRenovar=()=>{capToken=null;capErro=null;if(capId!==null&&window.turnstile)turnstile.reset(capId)};
+
+let recuperar=false;
+let trocarPass=null;   // texto do pedido de nova palavra-passe, mostrado depois da verificação em dois passos
+$('#lModo').onclick=()=>{recuperar=!recuperar;$('#lPassBox').hidden=recuperar;$('#lPass').required=!recuperar;
+  $('#lBtn').textContent=recuperar?'Enviar link':'Entrar';$('#lModo').textContent=recuperar?'Voltar a entrar':'Esqueci-me da palavra-passe';
+  $('#lMsg').className='msg';$('#lMsg').textContent=recuperar?'Enviamos um link para definir uma palavra-passe nova.':''};
 $('#fLogin').onsubmit=async e=>{
   e.preventDefault();
-  const m=$('#lMsg');m.className='msg';m.textContent='Um momento…';
+  const m=$('#lMsg');m.className='msg';m.textContent='Um momento…';$('#lBtn').disabled=true;
   const email=$('#lEmail').value.trim().toLowerCase(),password=$('#lPass').value;
-  if(criar){
-    const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});
-    if(error){m.className='msg err';m.textContent=error.message;return}
-    if(!data.session){m.className='msg ok';m.textContent='Conta criada. Abra o email de confirmação que lhe enviámos e depois entre aqui.';return}
-  }else{
-    const {error}=await sb.auth.signInWithPassword({email,password});
-    if(error){m.className='msg err';m.textContent=/Invalid login/i.test(error.message)?'Email ou palavra-passe errados.':/not confirmed/i.test(error.message)?'Ainda não confirmou o email. Veja a sua caixa de correio.':error.message;return}
-  }
-  m.textContent='';arrancar();
+  try{
+    const captchaToken=await capObter();
+    if(recuperar){
+      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0],captchaToken});
+      if(error)throw error;
+      m.className='msg ok';m.textContent='Se este email tiver conta, vai receber um link para definir uma palavra-passe nova.';return;
+    }
+    const {error}=await sb.auth.signInWithPassword({email,password,options:{captchaToken}});
+    if(error)throw error;
+    m.textContent='';$('#lPass').value='';marcar(true);
+    if(passFraca(password))trocarPass='A sua palavra-passe atual é demasiado curta. Para continuar, escolha uma nova com pelo menos 10 caracteres, letras e números.';
+    arrancar();
+  }catch(error){
+    m.className='msg err';
+    m.textContent=/Invalid login/i.test(error.message)?'Email ou palavra-passe errados.':/not confirmed/i.test(error.message)?'Ainda não confirmou o email. Veja a sua caixa de correio.':/captcha/i.test(error.message)?'A verificação de segurança falhou. Tente de novo.':/rate limit|too many/i.test(error.message)?'Demasiadas tentativas. Espere alguns minutos e tente de novo.':error.message;
+  }finally{$('#lBtn').disabled=false;capRenovar()}
 };
 document.addEventListener('click',async e=>{if(e.target.closest('[data-sair]')){await sb.auth.signOut();show('vLogin')}});
+
+/* ---------- definir palavra-passe ---------- */
+async function pedirPass(txt){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show('vLogin');return}
+  $('#pTxt').textContent=txt;$('#pUser').value=session.user.email;$('#pMsg').textContent='';$('#pNova').value=$('#pRep').value='';
+  marcar(true);show('vPass');$('#pNova').focus();
+}
+$('#fPass').onsubmit=async e=>{
+  e.preventDefault();
+  const m=$('#pMsg'),p=$('#pNova').value;m.className='msg err';
+  if(passFraca(p)){m.textContent=MSG_FRACA;return}
+  if(p!==$('#pRep').value){m.textContent='As duas palavras-passe não são iguais.';return}
+  m.className='msg';m.textContent='Um momento…';
+  const {error}=await sb.auth.updateUser({password:p,data:{trocar_pass:false}});
+  if(error){m.className='msg err';m.textContent=/different from the old/i.test(error.message)?'Tem de ser diferente da anterior.':/weak|short|characters/i.test(error.message)?MSG_FRACA:error.message;return}
+  trocarPass=null;toast('Palavra-passe guardada');arrancar();
+};
+
+/* ---------- saída automática por inatividade ---------- */
+const INATIVO_MIN=30,AVISO_MIN=1;
+let ultimaAtividade=Date.now();
+const marcar=forcar=>{const t=Date.now();if(forcar===true||t-ultimaAtividade>5000){ultimaAtividade=t;try{localStorage.setItem('fg_atividade',t)}catch{}}};
+const inativoHa=()=>(Date.now()-Math.max(ultimaAtividade,+localStorage.getItem('fg_atividade')||0))/60000;
+for(const ev of ['pointerdown','keydown','scroll','touchstart','mousemove'])addEventListener(ev,marcar,{passive:true});
+setInterval(async()=>{
+  if($('#vApp').hidden&&$('#vPass').hidden&&$('#vMfa').hidden)return;
+  const parado=inativoHa();   // atividade noutro separador também conta
+  if(parado>=INATIVO_MIN){await sb.auth.signOut();show('vLogin');$('#lMsg').className='msg';$('#lMsg').textContent=`Saiu automaticamente após ${INATIVO_MIN} minutos sem atividade.`}
+  else if(parado>=INATIVO_MIN-AVISO_MIN)toast('Vai sair dentro de 1 minuto por inatividade. Mexa o rato ou carregue numa tecla para continuar.');
+},15000);
+
+/* ---------- verificação em dois passos (TOTP) ---------- */
+let mfaFator=null;
+async function pedirMfa(){
+  const m=$('#mMsg');m.className='msg';m.textContent='';$('#mCod').value='';
+  const {data,error}=await sb.auth.mfa.listFactors();
+  if(error){m.className='msg err';m.textContent=error.message;show('vMfa');return}
+  const ok=data.totp.find(f=>f.status==='verified');
+  $('#mNovo').hidden=!!ok;$('#mJa').hidden=!ok;
+  $('#mTit').textContent=ok?'Verificação em dois passos':'Ativar verificação em dois passos';
+  if(ok)mfaFator=ok.id;
+  else{
+    // apaga tentativas de ativação que ficaram a meio
+    for(const f of data.all.filter(f=>f.factor_type==='totp'&&f.status!=='verified'))await sb.auth.mfa.unenroll({factorId:f.id});
+    const {data:n,error:e2}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'App de autenticação',issuer:'Farmácia Tiago Protótipo'});
+    if(e2){m.className='msg err';m.textContent=e2.message;show('vMfa');return}
+    mfaFator=n.id;const q=n.totp.qr_code;$('#mQr').src=/^data:image\/svg\+xml/.test(q)?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(decodeURIComponent(q.slice(q.indexOf(',')+1).replace(/%(?![0-9a-f]{2})/gi,'%25'))):q;$('#mSeg').textContent=n.totp.secret;
+  }
+  marcar(true);show('vMfa');$('#mCod').focus();
+}
+$('#mCod').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)};
+$('#fMfa').onsubmit=async e=>{
+  e.preventDefault();
+  const m=$('#mMsg');m.className='msg';m.textContent='Um momento…';$('#mBtn').disabled=true;
+  const {error}=await sb.auth.mfa.challengeAndVerify({factorId:mfaFator,code:$('#mCod').value});
+  $('#mBtn').disabled=false;
+  if(error){m.className='msg err';m.textContent=/invalid|code/i.test(error.message)?'Código errado ou fora de prazo. Escreva o número que a app mostra agora.':/rate|too many/i.test(error.message)?'Demasiadas tentativas. Espere um pouco e tente de novo.':error.message;$('#mCod').select();return}
+  m.textContent='';arrancar();
+};
 
 async function arrancar(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){show('vLogin');return}
-  const {data}=await sb.from('administradores').select('user_id').eq('user_id',session.user.id).maybeSingle();
-  if(!data){$('#noEmail').textContent=session.user.email;show('vNo');return}
+  // Sessão guardada de uma visita antiga: se passou o tempo de inatividade, pede nova entrada.
+  ultimaAtividade=0;
+  if(inativoHa()>=INATIVO_MIN){await sb.auth.signOut();show('vLogin');return}
+  marcar(true);
+  const {data:aal}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(aal?.currentLevel!=='aal2'){pedirMfa();return}
+  if(!trocarPass&&session.user.user_metadata?.trocar_pass)trocarPass='Está a usar uma palavra-passe temporária. Escolha a sua palavra-passe (pelo menos 10 caracteres, com letras e números).';
+  if(trocarPass){pedirPass(trocarPass);return}
+  const {data:perm,error:ePerm}=await sb.rpc('minhas_permissoes').maybeSingle();
+  if(ePerm||!perm?.papel){$('#noEmail').textContent=session.user.email;show('vNo');return}
+  PAPEL=perm.papel;SECCOES=perm.seccoes||[];
+  if(SECCOES.includes('horarios')||PAPEL==='especialista')SECCOES.push('agenda');
+  for(const b of document.querySelectorAll('#nav button'))b.hidden=!SECCOES.includes(b.dataset.t);
+  $('#papel').textContent=PAPEIS[PAPEL]||PAPEL;
   show('vApp');
-  abrir(location.hash.slice(1)||'pedidos');
-  contarNovos();
+  abrir(location.hash.slice(1));
+  if(SECCOES.includes('pedidos'))contarNovos();
 }
 
 /* ---------- navegação ---------- */
 const VISTAS={};
+const PAPEIS={admin:'Admin',gestor:'Gestor',colaborador:'Colaborador',especialista:'Especialista'};
+const PAPEIS_DESC={admin:'Tudo, incluindo gerir utilizadores',gestor:'Tudo menos utilizadores',colaborador:'Pedidos, horários e avisos',especialista:'Só as marcações dos serviços que lhe forem atribuídos'};
+let PAPEL=null,SECCOES=[];
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.t}};
 addEventListener('hashchange',()=>{if(!$('#vApp').hidden)abrir(location.hash.slice(1))});
 function abrir(t){
-  if(!VISTAS[t])t='pedidos';
+  if(!VISTAS[t]||!SECCOES.includes(t))t=['pedidos','agenda','horarios','textos','servicos','publicacoes','avisos','utilizadores'].find(x=>SECCOES.includes(x));
+  if(!t){$('#main').innerHTML='<p class="empty">Esta conta não tem acesso a nenhuma secção.</p>';return}
   for(const b of document.querySelectorAll('#nav button'))b.classList.toggle('on',b.dataset.t===t);
   $('#main').innerHTML='<p class="empty">A carregar…</p>';
   VISTAS[t]().catch(e=>{$('#main').innerHTML=`<p class="empty">Erro ao carregar: ${esc(e.message||e)}</p>`});
@@ -200,8 +373,9 @@ async function contarNovos(){
 /* ---------- pedidos ---------- */
 let filtroPed='abertos';
 VISTAS.pedidos=async()=>{
-  let q=sb.from('pedidos').select('*').order('criado_em',{ascending:false}).limit(200);
-  if(filtroPed==='abertos')q=q.in('estado',['novo','confirmado']);else if(filtroPed!=='todos')q=q.eq('estado',filtroPed);
+  let q=sb.from('pedidos').select('*').limit(200);
+  if(filtroPed==='agenda')q=q.in('estado',['novo','confirmado']).gte('marcado_para',new Date(Date.now()-3*3600e3).toISOString()).order('marcado_para');
+  else{q=q.order('criado_em',{ascending:false});if(filtroPed==='abertos')q=q.in('estado',['novo','confirmado']);else if(filtroPed!=='todos')q=q.eq('estado',filtroPed)}
   const {data,error}=await q;if(error)throw error;
   const {data:sv}=await sb.from('servicos').select('slug,nome');
   const SN=Object.fromEntries((sv||[]).map(s=>[s.slug,s.nome]));
@@ -210,15 +384,15 @@ VISTAS.pedidos=async()=>{
   const {data:aApagar}=await sb.from('pedidos').select('id,nome,apelido,fechado_em').in('estado',['concluido','cancelado']).lte('fechado_em',lim.toISOString()).order('fechado_em');
   const alerta=(aApagar||[]).length?`<div class="help" style="background:#fff3d6;border-color:#f2d58a"><b>⚠ ${aApagar.length} pedido${aApagar.length>1?'s vão':' vai'} ser apagado${aApagar.length>1?'s':''} nos próximos 3 dias</b> (6 meses depois de fechados, como diz a política de privacidade):<br>${aApagar.map(p=>`${esc(p.nome)} ${esc(p.apelido||'')}, a ${dataPT(apagarEm(p))}`).join('<br>')}</div>`:'';
   $('#main').innerHTML=`<div class="bar"><h2>Pedidos</h2>
-    <select id="fPed"><option value="abertos">Por tratar (novos e confirmados)</option>${ESTADOS.map(s=>`<option value="${s}">${EST_NOME[s]}</option>`).join('')}<option value="todos">Todos</option></select></div>
-    ${alerta}<div class="help">Pedidos feitos pelos utentes no site. Ligue para o utente para combinar e depois mude o estado. Os pedidos concluídos ou cancelados são apagados 6 meses depois.</div>
+    <select id="fPed"><option value="abertos">Por tratar (novos e confirmados)</option><option value="agenda">Próximas marcações por hora</option>${ESTADOS.map(s=>`<option value="${s}">${EST_NOME[s]}</option>`).join('')}<option value="todos">Todos</option></select></div>
+    ${alerta}<div class="help">Pedidos feitos pelos utentes no site. Nas marcações com hora, a hora fica guardada logo; ligue ao utente a confirmar e marque-a como confirmada. Se cancelar, a hora volta a ficar livre no site. Os pedidos concluídos ou cancelados são apagados 6 meses depois.</div>
     ${data.length?data.map(p=>`<div class="card"><div class="row">
       <div class="grow"><b>${esc(p.nome)} ${esc(p.apelido||'')}</b> · <a href="tel:${esc(p.telefone)}">${esc(p.telefone)}</a>${p.email?` · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:''}<br>
       <span class="mut">${TIPOS[p.tipo]||esc(p.tipo)} · recebido ${dataHoraPT(p.criado_em)}${p.fechado_em?' · apagado a '+dataPT(apagarEm(p)):''}</span></div>
       <span class="pill ${p.estado}">${EST_NOME[p.estado]||esc(p.estado)}</span></div>
       <p style="margin:10px 0 0">${p.tipo==='servico'?`<b>Serviço:</b> ${esc(SN[p.servico_slug]||p.servico_slug||'não indicado')}<br>`:''}
       ${p.produtos?`<b>Produtos:</b> ${esc(p.produtos)}<br>`:''}${p.tipo==='reserva'?`<b>Tem receita:</b> ${p.tem_receita?'Sim':'Não'}<br>`:''}${p.receita_numero?`<b>Receita n.º:</b> <code>${esc(p.receita_numero)}</code> · <b>Acesso:</b> <code>${esc(p.receita_acesso)}</code>${p.receita_opcao?` · <b>Opção:</b> <code>${esc(p.receita_opcao)}</code>`:''}<br>`:''}
-      ${p.data_preferida?`<b>Data preferida:</b> ${dataPT(p.data_preferida)}${p.periodo?' ('+(PERIODOS[p.periodo]||esc(p.periodo))+')':''}<br>`:''}
+      ${p.marcado_para?`<b>Hora marcada:</b> <span class="hora">${horaMarcada(p)}</span>${p.duracao_min?` (${p.duracao_min} min)`:''}<br>`:p.data_preferida?`<b>Data preferida:</b> ${dataPT(p.data_preferida)}${p.periodo?' ('+(PERIODOS[p.periodo]||esc(p.periodo))+')':''}<br>`:''}
       ${p.observacoes?`<b>Observações:</b> ${esc(p.observacoes)}`:''}</p>
       <div class="acts">${ESTADOS.filter(s=>s!==p.estado).map(s=>`<button class="btn sm ${s==='cancelado'?'del':'sec'}" data-est="${s}" data-id="${p.id}">Marcar ${EST_NOME[s].toLowerCase()}</button>`).join('')}</div></div>`).join('')
     :'<p class="empty">Não há pedidos nesta lista.</p>'}`;
@@ -227,6 +401,81 @@ VISTAS.pedidos=async()=>{
   $('#main').onclick=async e=>{const b=e.target.closest('[data-est]');if(!b)return;b.disabled=true;
     const {error}=await sb.from('pedidos').update({estado:b.dataset.est}).eq('id',b.dataset.id);
     if(error)return falhou(error);toast('Estado atualizado');contarNovos();abrir('pedidos')};
+};
+
+/* ---------- agenda (disponibilidade para marcações por hora) ---------- */
+const DURACOES=[10,15,20,30,45,60,90,120];
+VISTAS.agenda=async()=>{
+  const [{data:sv,error},{data:dv},{data:bl},{data:eu}]=await Promise.all([
+    sb.from('servicos').select('slug,nome,marcacao_hora,duracao_min,ativo').order('ordem'),
+    sb.from('disponibilidade').select('*').order('inicio'),
+    sb.from('bloqueios').select('*').or(`data.gte.${hoje()},ate.gte.${hoje()}`).order('data'),
+    sb.from('administradores').select('especialidades').eq('user_id',(await sb.auth.getUser()).data.user.id).maybeSingle()]);
+  if(error)throw error;
+  const todos=SECCOES.includes('horarios');
+  const meus=todos?sv:sv.filter(s=>(eu?.especialidades||[]).includes(s.slug));
+  const SN=Object.fromEntries(sv.map(s=>[s.slug,s.nome]));
+  const t=v=>v?v.slice(0,5):'';
+  const ivHtml=(a,b)=>`<span><input type="time" class="ini" value="${t(a)}" step="300">–<input type="time" class="fim" value="${t(b)}" step="300"><button class="x" title="Tirar intervalo" data-tirar>×</button></span>`;
+  const blocoServ=s=>{const D=dv.filter(d=>d.servico_slug===s.slug);return `<div class="card" data-slug="${esc(s.slug)}">
+    <div class="row"><h3 class="grow" style="margin:0">${esc(s.nome)}${s.ativo?'':' <span class="pill">Escondido no site</span>'}</h3></div>
+    <div class="row"><label class="chk"><input type="checkbox" class="mh"${s.marcacao_hora?' checked':''}> O utente escolhe a hora no site</label>
+    <label class="row" style="gap:6px;margin:0">Duração <select class="du" style="width:auto">${DURACOES.concat(DURACOES.includes(s.duracao_min)?[]:[s.duracao_min]).map(m=>`<option value="${m}"${m===s.duracao_min?' selected':''}>${m} min</option>`).join('')}</select></label></div>
+    <div class="cfg"${s.marcacao_hora?'':' hidden'}><table class="h">${[1,2,3,4,5,6,0].map(d=>`<tr data-dia="${d}"><td>${DN[d]}</td><td><div class="iv">${D.filter(x=>x.dia===d).map(x=>ivHtml(x.inicio,x.fim)).join('')}<button class="btn sec sm" data-mais>+ intervalo</button></div></td></tr>`).join('')}</table></div>
+    <p class="mut" style="margin:8px 0 0">${s.marcacao_hora?'Dias sem intervalos não têm marcações.':'Sem escolha de hora: o utente indica o dia e o período (manhã/tarde) e a farmácia combina a hora.'}</p>
+    <div class="acts"><button class="btn sm" data-ga>Guardar</button></div></div>`};
+  $('#main').innerHTML=`<div class="bar"><h2>Agenda</h2></div>
+    <div class="help">Defina, para cada serviço, em que dias e horas o utente pode marcar no site e quanto tempo dura cada marcação. O site mostra só as horas livres, com pelo menos 2 horas de antecedência e até 60 dias. As marcações que já existem não mudam.</div>
+    ${meus.length?meus.map(blocoServ).join(''):'<p class="empty">Ainda não tem serviços atribuídos. Peça a um admin para os atribuir em Utilizadores.</p>'}
+    <div class="card"><h3>Dias sem marcações</h3><p class="mut" style="margin:0 0 8px">Férias, feriados ou ausências: escolha um dia ou um período (de… até…). Nesses dias o site não mostra horas${todos?' (para todos os serviços ou só para um)':''}.</p>
+      ${bl.length?`<table class="h">${bl.map(b=>`<tr><td>${b.ate&&b.ate!==b.data?`${dataPT(b.data)} a ${dataPT(b.ate)}`:dataPT(b.data)}</td><td>${b.servico_slug?esc(SN[b.servico_slug]||b.servico_slug):'Todos os serviços'}</td><td class="mut">${esc(b.motivo||'')}</td><td style="text-align:right"><button class="btn del sm" data-tbl="${b.id}">Tirar</button></td></tr>`).join('')}</table>`:'<p class="empty" style="padding:6px 0">Nenhum dia fechado marcado.</p>'}
+      <div class="g2" style="margin-top:10px"><div><label>De</label><input type="date" id="bData" min="${hoje()}"></div>
+      <div><label>Até <span class="mut">(inclusive; em branco = só um dia)</span></label><input type="date" id="bAte" min="${hoje()}"></div></div>
+      <div class="g2">
+      <div><label>Serviço</label><select id="bServ">${todos?'<option value="">Todos os serviços</option>':''}${meus.map(s=>`<option value="${esc(s.slug)}">${esc(s.nome)}</option>`).join('')}</select></div></div>
+      <label>Motivo <span class="mut">(opcional, só para a equipa)</span></label><input id="bMot" maxlength="200">
+      <div class="acts"><button class="btn sm" id="bAdd"${meus.length||todos?'':' disabled'}>Fechar estes dias</button></div></div>`;
+  $('#main').onchange=e=>{if(e.target.classList.contains('mh'))e.target.closest('[data-slug]').querySelector('.cfg').hidden=!e.target.checked};
+  $('#main').onclick=async e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.mais!==undefined){b.insertAdjacentHTML('beforebegin',ivHtml('',''));return}
+    if(b.dataset.tirar!==undefined){b.parentElement.remove();return}
+    if(b.dataset.tbl){b.disabled=true;const {error}=await sb.from('bloqueios').delete().eq('id',b.dataset.tbl);if(error)return falhou(error);toast('Dia reaberto');return abrir('agenda')}
+    if(b.id==='bAdd'){
+      const data=$('#bData').value;if(!data)return toast('Escolha o primeiro dia.');
+      const ate=$('#bAte').value||data;if(ate<data)return toast('O último dia tem de ser depois do primeiro.');
+      const serv=$('#bServ').value||null;
+      b.disabled=true;
+      const {error}=await sb.from('bloqueios').insert({data,ate:ate===data?null:ate,servico_slug:serv,motivo:nn($('#bMot').value)});
+      if(error){b.disabled=false;return falhou(error)}
+      // marcações que já existiam nesses dias continuam: avisar para ligar aos utentes
+      const fim=new Date(ate+'T00:00:00');fim.setDate(fim.getDate()+1);
+      let q=sb.from('pedidos').select('id',{count:'exact',head:true}).in('estado',['novo','confirmado']).gte('marcado_para',new Date(data+'T00:00:00').toISOString()).lt('marcado_para',fim.toISOString());
+      if(serv)q=q.eq('servico_slug',serv);
+      const {count}=await q;
+      abrir('agenda');
+      if(count)toast(`Fechado. Atenção: já há ${count} marcaç${count>1?'ões':'ão'} nesses dias. Veja em Pedidos e ligue aos utentes.`);else toast(ate===data?'Dia fechado':'Dias fechados');
+      return}
+    if(b.dataset.ga!==undefined){
+      const c=b.closest('[data-slug]'),slug=c.dataset.slug,mh=c.querySelector('.mh').checked,du=+c.querySelector('.du').value;
+      const rows=[];
+      for(const tr of c.querySelectorAll('tr[data-dia]'))for(const sp of tr.querySelectorAll('.iv span')){
+        const ini=sp.querySelector('.ini').value,fim=sp.querySelector('.fim').value;
+        if(!ini&&!fim)continue;
+        if(!ini||!fim)return toast(DN[tr.dataset.dia]+': indique o início e o fim de cada intervalo.');
+        if(ini>=fim)return toast(DN[tr.dataset.dia]+': o fim tem de ser depois do início.');
+        rows.push({servico_slug:slug,dia:+tr.dataset.dia,inicio:ini,fim});
+      }
+      if(mh&&!rows.length)return toast('Indique pelo menos um intervalo, ou desligue a escolha de hora.');
+      b.disabled=true;
+      let {error}=await sb.rpc('definir_agenda_servico',{p_servico:slug,p_marcacao:mh,p_duracao:du});
+      if(!error)({error}=await sb.from('disponibilidade').delete().eq('servico_slug',slug));
+      if(!error&&rows.length)({error}=await sb.from('disponibilidade').insert(rows));
+      b.disabled=false;
+      if(error)return falhou(error);
+      toast('Agenda guardada');abrir('agenda');
+    }
+  };
 };
 
 /* ---------- horários ---------- */
@@ -257,7 +506,7 @@ VISTAS.horarios=async()=>{
 };
 
 /* ---------- textos ---------- */
-const PAG={inicio:'Página inicial',servicos:'Serviços',marcacoes:'Marcações',saude:'Saúde e prevenção',farmacia:'A farmácia',geral:'Contactos e dados gerais'};
+const PAG={inicio:'Página inicial',servicos:'Serviços',marcacoes:'Marcações',saude:'Saúde e prevenção',farmacia:'A farmácia',geral:'Contactos e dados gerais',legal:'Informação legal (identificação, RAL, venda online)'};
 VISTAS.textos=async()=>{
   const {data,error}=await sb.from('conteudos').select('*').order('chave');if(error)throw error;
   const ord=Object.keys(PAG);
@@ -268,7 +517,7 @@ VISTAS.textos=async()=>{
     const longo=(c.valor||'').length>80||/\n/.test(c.valor||'');
     const rows=Math.min(10,Math.ceil((c.valor||'').length/90)+2);
     const campo=(cls,v)=>longo?`<textarea class="${cls}" rows="${rows}">${esc(v)}</textarea>`:`<input class="${cls}" value="${esc(v)}">`;
-    const traduz=c.pagina!=='geral';
+    const traduz=c.pagina!=='geral'&&c.pagina!=='legal';
     html+=`<div data-chave="${esc(c.chave)}" style="padding-bottom:10px"><label>${esc(c.descricao||c.chave)}</label>
       <div class="row" style="align-items:flex-start"><div class="grow">${traduz?'<span class="lg">PT</span>':''}${campo('v_pt',c.valor)}
       ${traduz?`<div style="margin-top:6px"><span class="lg">EN</span>${campo('v_en',c.valor_en)}</div><div style="margin-top:6px"><span class="lg">ES</span>${campo('v_es',c.valor_es)}</div>`:''}</div>
@@ -376,9 +625,71 @@ VISTAS.avisos=async()=>{
     const {error}=await sb.from('avisos').update({ativo:t.dataset.v==='1'}).eq('id',t.dataset.tog);error?falhou(error):abrir('avisos')};
 };
 
+/* ---------- utilizadores (só admin) ---------- */
+async function gerir(acao,dados={}){
+  const {data,error}=await sb.functions.invoke('utilizadores',{body:{acao,...dados}});
+  if(error){let msg=error.message;try{msg=(await error.context.json()).erro||msg}catch{}throw new Error(msg)}
+  if(data?.erro)throw new Error(data.erro);
+  return data;
+}
+function mostrarPass(email,password,titulo){
+  const d=document.createElement('div');d.className='modal';
+  d.innerHTML=`<div class="card"><h3>${esc(titulo)}</h3>
+    <p>Entregue estes dados à pessoa, de preferência em mão ou por telefone. A palavra-passe só aparece agora.</p>
+    <label>Endereço</label><code class="seg">${esc(location.href.split('#')[0])}</code>
+    <label>Email</label><code class="seg">${esc(email)}</code>
+    <label>Palavra-passe temporária</label><code class="seg" style="font-size:18px">${esc(password)}</code>
+    <p class="mut">Na primeira entrada, a pessoa escolhe uma palavra-passe nova. (No site real liga também a app de autenticação; na demonstração esse passo é saltado.)</p>
+    <div class="acts"><button class="btn sec" data-copiar>Copiar</button><button class="btn" data-fechar>Já entreguei</button></div></div>`;
+  document.body.appendChild(d);
+  d.querySelector('[data-copiar]').onclick=()=>navigator.clipboard.writeText(`${location.href.split('#')[0]}\nEmail: ${email}\nPalavra-passe temporária: ${password}`).then(()=>toast('Copiado'));
+  d.querySelector('[data-fechar]').onclick=()=>{d.remove();abrir('utilizadores')};
+}
+VISTAS.utilizadores=async()=>{
+  const [{utilizadores:us},{data:svs}]=await Promise.all([gerir('listar'),sb.from('servicos').select('slug,nome').order('ordem')]);
+  const caixas=(id,marcados=[])=>`<div class="esp" ${id?`data-esp="${id}"`:'id="uEsp"'}>${(svs||[]).map(v=>`<label class="chk"><input type="checkbox" value="${esc(v.slug)}"${marcados.includes(v.slug)?' checked':''}>${esc(v.nome)}</label>`).join('')}</div>`;
+  const lerCaixas=el=>[...el.querySelectorAll('input:checked')].map(i=>i.value);
+  const opc=sel=>Object.entries(PAPEIS).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v}</option>`).join('');
+  $('#main').innerHTML=`<div class="bar"><h2>Utilizadores</h2></div>
+    <div class="help">Cada papel vê secções diferentes: ${Object.entries(PAPEIS).map(([k,v])=>`<b>${v}</b>: ${PAPEIS_DESC[k].toLowerCase()}`).join('; ')}.</div>
+    <div class="card"><h3>Novo utilizador</h3>
+      <div class="g2"><div><label for="uNome">Nome</label><input id="uNome" maxlength="80"></div><div><label for="uEmail">Email</label><input id="uEmail" type="email" maxlength="120"></div></div>
+      <label for="uPapel">Papel</label><select id="uPapel">${opc('colaborador')}</select>
+      <div id="uEspBox" hidden><label>Serviços que o especialista vê</label>${caixas(null)}</div>
+      <div class="acts"><button class="btn" id="uAdd">Criar utilizador</button></div></div>
+    ${us.map(u=>`<div class="card"><div class="row"><div class="grow"><b>${esc(u.nome||u.email)}</b>${u.eu?' <span class="pill on">você</span>':''}<br><span class="mut">${esc(u.email)}</span><br>
+      <span class="mut">${u.ultima_entrada?'Última entrada '+dataHoraPT(u.ultima_entrada):'Ainda não entrou'} · ${u.dois_passos?'App de autenticação ligada':'Sem app de autenticação'}${u.pass_temporaria?' · Palavra-passe temporária':''}</span></div>
+      ${u.eu?`<span class="pill">${PAPEIS[u.papel]}</span>`:`<select class="sm" data-papel="${u.id}" style="width:auto">${opc(u.papel)}</select>`}</div>
+      ${u.papel==='especialista'?`<div class="edit"><label>Serviços que vê nos pedidos</label>${caixas(u.id,u.especialidades)}<div class="acts"><button class="btn sm" data-gesp="${u.id}">Guardar serviços</button></div>${u.especialidades.length?'':'<p class="mut" style="margin:4px 0 0">Sem serviços atribuídos: não vê nenhum pedido.</p>'}</div>`:''}
+      ${u.eu?'':`<div class="acts"><button class="btn sec sm" data-pass="${u.id}">Nova palavra-passe</button>${u.dois_passos?`<button class="btn sec sm" data-mfa="${u.id}">Repor app de autenticação</button>`:''}<button class="btn del sm" data-rem="${u.id}" data-nome="${esc(u.nome||u.email)}">Remover</button></div>`}</div>`).join('')}`;
+  $('#uPapel').onchange=()=>{$('#uEspBox').hidden=$('#uPapel').value!=='especialista'};
+  $('#uAdd').onclick=async()=>{
+    const email=$('#uEmail').value.trim(),nome=$('#uNome').value.trim(),papel=$('#uPapel').value,especialidades=lerCaixas($('#uEsp'));
+    if(!nome||!email)return toast('Escreva o nome e o email.');
+    if(papel==='especialista'&&!especialidades.length)return toast('Escolha pelo menos um serviço para o especialista.');
+    $('#uAdd').disabled=true;
+    try{const r=await gerir('criar',{email,nome,papel,especialidades});mostrarPass(r.email,r.password,'Utilizador criado')}
+    catch(e){toast(e.message)}finally{$('#uAdd').disabled=false}
+  };
+  $('#main').onchange=async e=>{const s=e.target.closest('[data-papel]');if(!s)return;
+    try{await gerir('papel',{id:s.dataset.papel,papel:s.value});toast('Papel alterado para '+PAPEIS[s.value]);abrir('utilizadores')}catch(er){toast(er.message);abrir('utilizadores')}};
+  $('#main').onclick=async e=>{const t=e.target.closest('[data-pass],[data-mfa],[data-rem],[data-gesp]');if(!t)return;
+    try{
+      if(t.dataset.gesp){await gerir('especialidades',{id:t.dataset.gesp,especialidades:lerCaixas(document.querySelector(`[data-esp="${t.dataset.gesp}"]`))});toast('Serviços guardados');abrir('utilizadores')}
+      else if(t.dataset.pass){if(!confirm('Criar uma palavra-passe temporária nova? A atual deixa de funcionar.'))return;const r=await gerir('repor_pass',{id:t.dataset.pass});mostrarPass(r.email,r.password,'Nova palavra-passe')}
+      else if(t.dataset.mfa){if(!confirm('Desligar a app de autenticação desta pessoa? Na próxima entrada terá de a ligar de novo (por exemplo, se mudou de telemóvel).'))return;await gerir('repor_2fa',{id:t.dataset.mfa});toast('App de autenticação reposta');abrir('utilizadores')}
+      else{if(!confirm(`Remover ${t.dataset.nome}? A pessoa deixa de conseguir entrar e a conta é apagada.`))return;await gerir('remover',{id:t.dataset.rem});toast('Utilizador removido');abrir('utilizadores')}
+    }catch(er){toast(er.message)}};
+};
+
 $('#reporDemo').onclick=()=>{if(confirm('Repor todos os dados da demonstração? Perde as alterações feitas neste browser.')){DEMO_RESET();toast('Dados da demonstração repostos');abrir(location.hash.slice(1)||'pedidos');contarNovos()}};
-sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')show('vLogin')});
-arrancar();
+sb.auth.onAuthStateChange(ev=>{
+  if(ev==='SIGNED_OUT')show('vLogin');
+});
+capCarregar();
+if(LINK_ERRO){show('vLogin');$('#lMsg').className='msg err';$('#lMsg').textContent=/expired|invalid/i.test(LINK_ERRO)?'O link do email já expirou ou já foi usado. Peça um novo.':LINK_ERRO}
+else if(LINK==='invite'||LINK==='recovery'){trocarPass=LINK==='invite'?'Bem-vindo. Escolha a palavra-passe com que vai entrar no backoffice.':'Escolha uma palavra-passe nova para entrar.';marcar(true);sb.auth.getSession().then(arrancar)}
+else arrancar();
 </script>
 </body>
 </html>
