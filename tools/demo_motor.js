@@ -2,9 +2,10 @@
 // Imita a parte do cliente Supabase que o site e o backoffice usam (tabelas, regras de acesso
 // por papel, horas livres, utilizadores), mas guarda tudo no localStorage deste browser.
 // Não há servidor: nada sai do computador. Na demonstração não há emails nem app de autenticação.
-// Contas: demo@exemplo.pt (admin) e especialista@exemplo.pt (especialista), palavra-passe demo123456.
+// Contas (palavra-passe demo123456): demo@ (admin), gestor@, colaborador@, especialista@ (podologia),
+// nutricao@ e optometria@exemplo.pt.
 (function () {
-  var KEY = 'tiago_demo_db_v2', SKEY = 'tiago_demo_sessao_v2', TZ = 'Europe/Lisbon';
+  var KEY = 'tiago_demo_db_v3', SKEY = 'tiago_demo_sessao_v2', TZ = 'Europe/Lisbon';
   var clone = function (o) { return o === undefined ? undefined : JSON.parse(JSON.stringify(o)); };
   var uuid = function () {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -14,7 +15,29 @@
   var load = function () {
     if (mem) return mem;
     try { var s = localStorage.getItem(KEY); if (s) return (mem = JSON.parse(s)); } catch (e) {}
-    return (mem = clone(window.DEMO_SEED));
+    return (mem = hidratar(clone(window.DEMO_SEED)));
+  };
+  // Os pedidos de exemplo têm datas relativas (_dias, _hora, _criado_h) para estarem sempre atuais.
+  var hidratar = function (db) {
+    var hoje = diaL(new Date());
+    (db.pedidos || []).forEach(function (p) {
+      if (p._dias != null) {
+        var d = maisDias(hoje, p._dias);
+        if (new Date(d + 'T12:00:00Z').getUTCDay() === 0) d = maisDias(d, p._dias < 0 ? -1 : 1);
+        p.data_preferida = d;
+        if (p._hora) {
+          var m = minDe(p._hora);
+          p.marcado_para = instante(d, m).toISOString();
+          var s = (db.servicos || []).find(function (x) { return x.slug === p.servico_slug; });
+          p.duracao_min = s ? s.duracao_min : 30;
+          p.periodo = m < 13 * 60 ? 'Manhã' : 'Tarde';
+        }
+      }
+      p.criado_em = new Date(Date.now() - (p._criado_h || 24) * 3600e3).toISOString();
+      if (p.estado === 'concluido' || p.estado === 'cancelado') p.fechado_em = p.marcado_para || p.criado_em;
+      delete p._dias; delete p._hora; delete p._criado_h;
+    });
+    return db;
   };
   var save = function (db) { mem = db; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
   var agora = function () { return new Date().toISOString(); };
