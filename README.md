@@ -17,6 +17,7 @@ Abra o `index.html` no browser. Não precisa de instalação nem de build.
 ## Backoffice de demonstração
 
 - `admin/` — backoffice igual ao da versão real: pedidos (com hora marcada), agenda (horários por serviço, férias e feriados), horários, textos, serviços, publicações, avisos e utilizadores com papéis (admin, gestor, colaborador, especialista).
-- Entrada: **demo@exemplo.pt** (admin) ou **especialista@exemplo.pt** (especialista de podologia), palavra-passe **demo123456**. Na demonstração não há app de autenticação nem emails.
+- Contas (palavra-passe **demo123456**): **demo@exemplo.pt** (admin), **gestor@exemplo.pt**, **colaborador@exemplo.pt**, **especialista@exemplo.pt** (podologia), **nutricao@exemplo.pt** e **optometria@exemplo.pt**.
+- Vem com 20 pedidos fictícios (marcações com hora nos próximos dias, reservas, pedidos fechados), um aviso e férias do nutricionista. As datas acompanham o dia em que se abre a demonstração. Na demonstração não há app de autenticação nem emails.
 - Não há servidor: `assets/demo-db.js` imita a base de dados e guarda tudo no `localStorage` do browser. O site e o backoffice ficam sincronizados no mesmo browser. O botão "Repor demo" volta aos dados iniciais.
 - Os dados iniciais são gerados a partir do `index.html` com `python3 tools/gerar_demo_seed.py` (o motor está em `tools/demo_motor.js`).
