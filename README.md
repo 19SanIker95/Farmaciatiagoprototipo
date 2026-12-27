@@ -20,3 +20,13 @@ Abra o `index.html` no browser. Não precisa de instalação nem de build.
 - Entrada: **demo@exemplo.pt** (admin) ou **especialista@exemplo.pt** (especialista de podologia), palavra-passe **demo123456**. Na demonstração não há app de autenticação nem emails.
 - Não há servidor: `assets/demo-db.js` imita a base de dados e guarda tudo no `localStorage` do browser. O site e o backoffice ficam sincronizados no mesmo browser. O botão "Repor demo" volta aos dados iniciais.
 - Os dados iniciais são gerados a partir do `index.html` com `python3 tools/gerar_demo_seed.py` (o motor está em `tools/demo_motor.js`).
+
+## Regra: o protótipo nunca liga a serviços reais
+
+Este repositório é só para demonstração e é separado do site oficial da Farmácia Gândara.
+
+- Não ligar o protótipo à base de dados Supabase oficial da Gândara, nem a nenhum outro projeto Supabase com dados reais.
+- Não colocar aqui chaves, endereços de APIs nem segredos (Supabase, Resend ou outros), nem no código nem em variáveis de ambiente da Vercel.
+- Não enviar emails a partir do protótipo.
+- Ao portar novidades do site da Gândara, manter `assets/demo-db.js` como única "base de dados" e trocar os dados reais pelos fictícios.
+- A faixa «Protótipo com dados fictícios» tem de continuar visível no topo de todas as páginas.
